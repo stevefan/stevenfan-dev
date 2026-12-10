@@ -154,6 +154,12 @@ footer {
   }
   header {
     padding-top: 26px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+  nav {
+    flex-wrap: wrap;
+    gap: 14px 18px;
   }
   .intro {
     padding: 36px 0 42px;
