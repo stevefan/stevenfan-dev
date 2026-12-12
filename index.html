@@ -3,10 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Steven Fan — Systems Designer &amp; Workbench</title>
-  <meta name="description" content="Systems designer in Portland, Oregon — building provenance-preserving personal software, bounded human–agent substrates, and playable browser instruments.">
-  <meta name="theme-color" content="#f6f3eb">
+  <title>Steven Fan — Systems Designer</title>
+  <meta name="description" content="Systems designer in Portland, Oregon — building provenance-preserving personal software, bounded human–agent substrates, social infrastructure, and playable browser instruments.">
+  <meta name="theme-color" content="#f6f3eb" id="meta-theme-color">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem("sf-theme"); } catch (e) {}
+      var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = (saved === "dark" || saved === "light") ? saved : (sysDark ? "dark" : "light");
+      root.setAttribute("data-theme", theme);
+      var meta = document.getElementById("meta-theme-color");
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#141716" : "#f6f3eb");
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -14,82 +26,160 @@
     <header>
       <a class="mark" href="/">stevenfan.dev</a>
       <nav aria-label="Primary">
-        <a href="https://stevenfan.com/">stevenfan.com</a>
-        <a href="https://rhizomia.net/">Rhizomia</a>
-        <a href="https://github.com/stevefan">GitHub</a>
-        <a href="mailto:me@stevenfan.dev">Contact</a>
+        <a href="#systems">Systems</a>
+        <a href="#rhizomia">Collective</a>
+        <a href="#instruments">Instruments</a>
+        <a href="https://stevenfan.com/">stevenfan.com ↗</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M13.4 10.7A5.8 5.8 0 0 1 5.3 2.6a6 6 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.1" fill="none" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M8 1.4v1.8M8 12.8v1.8M1.4 8h1.8M12.8 8h1.8M3.3 3.3l1.3 1.3M11.4 11.4l1.3 1.3M12.7 3.3l-1.3 1.3M4.6 11.4l-1.3 1.3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        </button>
       </nav>
     </header>
 
     <main id="main">
       <section class="intro" aria-labelledby="title">
+        <p class="kicker">Systems Designer · Portland, Oregon</p>
         <h1 id="title">Steven Fan</h1>
-        <p>Systems designer in Portland, Oregon — building provenance-preserving personal software, bounded human–agent substrates, and playable browser instruments. For biographical notes and community work, see <a href="https://stevenfan.com/">stevenfan.com</a>.</p>
+        <p class="lead">I design provenance-preserving personal software, bounded human–agent substrates, and social infrastructure—building formally specified tools for household finance, durable memory, writing, and friend coordination alongside playable browser instruments and gatherings in the Pacific Northwest.</p>
+        <p class="sublead">This is my technical workbench. For community practice—Portland potlucks, Hedron, garage lab nights, and biographical notes—see <a href="https://stevenfan.com/">stevenfan.com ↗</a>.</p>
       </section>
 
-      <section class="entry" id="kairos" aria-labelledby="kairos-title">
-        <h2 id="kairos-title">Kairos <span class="tag">Friends Beta</span></h2>
-        <div>
-          <p>A lightweight, agent-friendly friend calendar for sharing rough availability, spotting mutual openings, and coordinating spontaneous hangouts — currently testing with friends.</p>
-          <div class="links">
-            <a href="mailto:me@stevenfan.dev?subject=Kairos%20beta">Ask for a beta invite</a>
-          </div>
+      <section class="entry" id="systems" aria-labelledby="systems-title">
+        <div class="rail">
+          <h2 id="systems-title">Systems</h2>
+          <p class="rail-note">Sovereign software &amp; bounded agent protocols</p>
         </div>
-      </section>
+        <div class="stack">
+          <article class="item" id="tally">
+            <div class="item-head">
+              <h3><a href="https://tally.stevenfan.dev/">Tally ↗</a></h3>
+              <span class="badge badge-live">Private beta</span>
+            </div>
+            <p>Multi-entity household ledger and KMS-encrypted receipt vault. Pairs integer-cent accounting, self-compiling parsers that drive recurring extraction toward zero marginal LLM cost, and Lean 4–specified Centaur Reconciliation—where automated ingestion never silently overwrites human testimony—with native macOS and Open MCP access.</p>
+            <div class="links">
+              <a href="https://tally.stevenfan.dev/">tally.stevenfan.dev ↗</a>
+              <span class="sep">·</span>
+              <a href="mailto:me@stevenfan.dev?subject=Tally%20private%20beta">Request beta access</a>
+            </div>
+          </article>
 
-      <section class="entry" id="rhizomatic" aria-labelledby="rhizomatic-title">
-        <h2 id="rhizomatic-title">Rhizomatic <span class="tag">Supporting</span></h2>
-        <div>
-          <p>An open format and small algebra for immutable claims created by Myk at Bombadil Labs — where nothing is overwritten, any two sets of claims merge by union, and each reader decides how to resolve them using rules stored as claims themselves.</p>
-          <p>I'm supporting the development of Rhizomatic and its AT Protocol bridge to build multiplayer applications across personal repositories. If you're running an ATProto PDS and want to connect it with <code>pds.stevenfan.dev</code>, reach out.</p>
-          <div class="links">
-            <a href="https://bombadil-labs.github.io/rhizomatic/">Rhizomatic vision ↗</a>
-            <a href="https://github.com/bombadil-labs/rhizomatic">bombadil-labs/rhizomatic ↗</a>
-            <a href="https://github.com/bombadil-labs/rhizomatic-atp">bombadil-labs/rhizomatic-atp ↗</a>
-            <a href="mailto:me@stevenfan.dev?subject=Connect%20a%20Rhizomatic%20PDS">Connect a PDS</a>
-          </div>
-        </div>
-      </section>
+          <article class="item" id="kairos">
+            <div class="item-head">
+              <h3><a href="https://kairos.rhizomia.com/">Kairos ↗</a></h3>
+              <span class="badge badge-live">Invite-only</span>
+            </div>
+            <p>Ambient geo-temporal hangout matchmaker for friends and autonomous emissary agents. Negotiates spontaneous meals and mutual openings over opaque busy intervals and zero-trail proximity using Lean 4–verified double-blind slate protocols—so raw calendars and location histories never cross the wire.</p>
+            <div class="links">
+              <a href="https://kairos.rhizomia.com/">kairos.rhizomia.com ↗</a>
+              <span class="sep">·</span>
+              <a href="mailto:me@stevenfan.dev?subject=Kairos%20invite">Ask for an invite</a>
+            </div>
+          </article>
 
-      <section class="entry" id="castle" aria-labelledby="castle-title">
-        <h2 id="castle-title">Castle Suite <span class="tag">In Progress</span></h2>
-        <div>
-          <p>A small personal suite I've been building for my own notes, files, writing, and finances — designed to stay calm, local-first, and easy to work with alongside AI agents.</p>
-          <span class="muted">In private use · notes coming later</span>
-        </div>
-      </section>
-
-      <section class="entry" id="music" aria-labelledby="music-title">
-        <h2 id="music-title">Music Experiments</h2>
-        <div>
-          <p>A couple of small browser instruments I made for myself: <strong>Two-Row Grand</strong> maps twenty-two piano keys across two laptop keyboard rows with ear-training drills, and <strong>Ratio Keyboard</strong> explores harmonic intervals on a Tonnetz pitch lattice.</p>
-          <div class="links">
-            <a href="/piano/">Two-Row Grand</a>
-            <a href="/tonnetz/">Ratio Keyboard</a>
-          </div>
+          <article class="item" id="personal-core">
+            <div class="item-head">
+              <h3>Weft, Vellum &amp; Stacks</h3>
+              <span class="badge">Sovereign core</span>
+            </div>
+            <p>Personal knowledge, authorship, and evidence architecture running behind a single-principal MCP boundary: <strong>Weft</strong> maintains a Lean 4–verified world graph and active intent hypotheses, <strong>Vellum</strong> stewards revisioned writing with explicit human-vs-agent provenance, and <strong>Stacks</strong> preserves immutable SHA-256 primary documents.</p>
+            <div class="links">
+              <span class="muted">In daily personal use · Sealed behind single-principal MFA</span>
+            </div>
+          </article>
         </div>
       </section>
 
       <section class="entry" id="rhizomia" aria-labelledby="rhizomia-title">
-        <h2 id="rhizomia-title">Rhizomia <span class="tag">PNW Collective</span></h2>
-        <div>
-          <p>An independent Pacific Northwest technical collective — a circle of builders who like talking seriously about technical craft, actually run and playtest each other’s projects, and steward Cascade Camp, an annual participant-produced gathering in the woods.</p>
-          <div class="links">
-            <a href="https://rhizomia.net/">rhizomia.net ↗</a>
-            <a href="https://cascade.camp/">cascade.camp ↗</a>
-          </div>
+        <div class="rail">
+          <h2 id="rhizomia-title">Collective</h2>
+          <p class="rail-note">Shared banner, rooms &amp; annual convergence</p>
+        </div>
+        <div class="stack">
+          <article class="item">
+            <div class="item-head">
+              <h3><a href="https://rhizomia.net/">Rhizomia ↗</a></h3>
+              <span class="badge badge-live">PNW Collective</span>
+            </div>
+            <p>An independent Pacific Northwest technical collective—a circle of builders who genuinely enjoy talking deeply about technical craft and actually install, federate with, playtest, and stress-test each other’s projects while keeping full ownership of their works. Hosts concentric federated Matrix rooms and an isolated guest-agent workbench on <code>matrix.rhizomia.net</code>.</p>
+            <div class="links">
+              <a href="https://rhizomia.net/">rhizomia.net ↗</a>
+              <span class="sep">·</span>
+              <a href="https://matrix.to/#/#threshold:rhizomia.net">Rhizomia | Gateway (#threshold) ↗</a>
+              <span class="sep">·</span>
+              <a href="https://github.com/rhizomia">github.com/rhizomia ↗</a>
+            </div>
+          </article>
+
+          <article class="item" id="cascade-camp">
+            <div class="item-head">
+              <h3><a href="https://cascade.camp/">Cascade Camp ↗</a></h3>
+              <span class="badge badge-live">Annual · PNW</span>
+            </div>
+            <p>A participant-produced outdoor convergence in the Pacific Northwest—with shared meals, workshops, and unconference sessions organized entirely by the people attending.</p>
+            <div class="links">
+              <a href="https://cascade.camp/">cascade.camp ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="entry" id="instruments" aria-labelledby="instruments-title">
+        <div class="rail">
+          <h2 id="instruments-title">Instruments &amp; Protocols</h2>
+          <p class="rail-note">Playable lattices &amp; federated claims</p>
+        </div>
+        <div class="stack">
+          <article class="item" id="music">
+            <div class="item-head">
+              <h3>Music Experiments</h3>
+              <span class="badge">Web Audio</span>
+            </div>
+            <p>Two browser instruments built for laptop play and ear training: <strong>Two-Row Grand</strong> maps twenty-two chromatic keys across two keyboard rows with interval drills, and <strong>Ratio Keyboard</strong> explores harmonic intervals on a Tonnetz pitch lattice.</p>
+            <div class="links">
+              <a href="/piano/">Two-Row Grand</a>
+              <span class="sep">·</span>
+              <a href="/tonnetz/">Ratio Keyboard</a>
+            </div>
+          </article>
+
+          <article class="item" id="rhizomatic">
+            <div class="item-head">
+              <h3><a href="https://bombadil-labs.github.io/rhizomatic/">Rhizomatic &amp; ATProto Almanac ↗</a></h3>
+              <span class="badge">Open algebra</span>
+            </div>
+            <p>Supporting Myk at Bombadil Labs on an open format and Lean 4–modeled algebra for immutable claims—where nothing is overwritten, claim sets merge by union, and readers resolve views through rules stored as claims—alongside an experimental AT Protocol PDS and commons bridge on <code>pds.stevenfan.dev</code>.</p>
+            <div class="links">
+              <a href="https://bombadil-labs.github.io/rhizomatic/">Rhizomatic vision ↗</a>
+              <span class="sep">·</span>
+              <a href="https://github.com/bombadil-labs/rhizomatic">bombadil-labs/rhizomatic ↗</a>
+              <span class="sep">·</span>
+              <a href="mailto:me@stevenfan.dev?subject=Connect%20a%20Rhizomatic%20PDS">Connect a PDS</a>
+            </div>
+          </article>
         </div>
       </section>
 
       <section class="entry" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <div>
-          <p>For Kairos beta invites, project notes, or just to say hello, reach out by email or X.</p>
+        <div class="rail">
+          <h2 id="contact-title">Contact</h2>
+          <p class="rail-note">Shop talk, betas &amp; hello</p>
+        </div>
+        <div class="contact-body">
+          <p>For Tally or Kairos invites, technical shop talk, or to drop into Rhizomia’s open doorway, reach out on X, step into Matrix, or send a note.</p>
           <div class="links">
-            <a href="mailto:me@stevenfan.dev">me@stevenfan.dev</a>
-            <a href="https://stevenfan.com/">stevenfan.com ↗</a>
-            <a href="https://rhizomia.net/">rhizomia.net ↗</a>
             <a href="https://x.com/_stevenfan">@_stevenfan ↗</a>
+            <span class="sep">·</span>
+            <a href="https://matrix.to/#/#threshold:rhizomia.net">Rhizomia | Gateway (#threshold) ↗</a>
+            <span class="sep">·</span>
+            <a href="mailto:me@stevenfan.dev">me@stevenfan.dev</a>
+            <span class="sep">·</span>
             <a href="https://github.com/stevefan">github.com/stevefan ↗</a>
           </div>
         </div>
@@ -97,14 +187,50 @@
     </main>
 
     <footer>
-      <span>© 2026 Steven Fan</span>
+      <span>© 2026 Steven Fan · Portland, Oregon</span>
       <div class="footer-links">
-        <a href="https://stevenfan.com/">stevenfan.com</a>
-        <a href="https://rhizomia.net/">Rhizomia</a>
+        <a href="https://stevenfan.com/">stevenfan.com ↗</a>
+        <a href="https://rhizomia.net/">rhizomia.net ↗</a>
         <a href="https://x.com/_stevenfan">X</a>
         <a href="https://github.com/stevefan">GitHub</a>
       </div>
     </footer>
   </div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      var meta = document.getElementById("meta-theme-color");
+      var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      function apply(theme) {
+        root.setAttribute("data-theme", theme);
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#141716" : "#f6f3eb");
+        if (btn) {
+          var lbl = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+          btn.setAttribute("aria-label", lbl);
+          btn.setAttribute("title", lbl);
+        }
+      }
+      apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          var sys = mq && mq.matches ? "dark" : "light";
+          try {
+            if (next === sys) localStorage.removeItem("sf-theme");
+            else localStorage.setItem("sf-theme", next);
+          } catch (e) {}
+          apply(next);
+        });
+      }
+      if (mq && mq.addEventListener) {
+        mq.addEventListener("change", function (ev) {
+          var saved = null;
+          try { saved = localStorage.getItem("sf-theme"); } catch (e) {}
+          if (saved !== "dark" && saved !== "light") apply(ev.matches ? "dark" : "light");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
