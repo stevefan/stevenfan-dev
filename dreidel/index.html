@@ -3,27 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Dreidel Spinner · 3D CAD & Tabletop Game</title>
+  <title>Dreidel</title>
   <style>
     :root {
-      --bg-0: #0b1020;
-      --bg-1: #131c36;
-      --panel: rgba(17, 25, 46, 0.82);
-      --panel-solid: #141e38;
-      --border: rgba(148, 163, 184, 0.18);
-      --border-strong: rgba(250, 204, 21, 0.45);
+      --panel: rgba(16, 24, 45, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-gold: rgba(245, 185, 36, 0.48);
       --text: #f8fafc;
       --muted: #94a3b8;
       --gold: #f5b924;
       --gold-soft: rgba(245, 185, 36, 0.16);
-      --blue: #3b82f6;
-      --blue-deep: #1d4ed8;
-      --green: #34d399;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
-      background: radial-gradient(circle at 50% 38%, #1b2952 0%, #0d1428 58%, #070b16 100%);
+      background: radial-gradient(circle at 50% 40%, #1c2b57 0%, #0d1428 58%, #070b16 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       user-select: none; -webkit-user-select: none;
@@ -31,57 +25,52 @@
     .app {
       position: relative; width: 100%; height: 100dvh; display: flex; flex-direction: column;
     }
-    /* Top Header Bar */
+
+    /* Minimal Top Bar */
     .topbar {
       position: relative; z-index: 10;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      padding: max(10px, env(safe-area-inset-top)) 16px 10px;
-      background: linear-gradient(180deg, rgba(8, 12, 24, 0.88) 0%, rgba(8, 12, 24, 0.0) 100%);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: max(12px, env(safe-area-inset-top)) 18px 8px;
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
     }
-    .brand-icon {
-      width: 32px; height: 32px; border-radius: 9px;
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
       background: linear-gradient(135deg, #2563eb, #1e40af);
-      border: 1px solid rgba(245, 185, 36, 0.45);
+      border: 1px solid rgba(245, 185, 36, 0.42);
       display: grid; place-items: center;
+      font-family: "Times New Roman", Georgia, serif;
       font-weight: 800; font-size: 17px; color: var(--gold);
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
     }
-    .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 11.5px; color: var(--muted); }
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
 
-    .controls-row {
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    .top-actions {
+      display: flex; align-items: center; gap: 8px;
     }
     .seg-group {
       display: inline-flex; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 10px; padding: 3px; backdrop-filter: blur(12px);
+      border-radius: 999px; padding: 3px; backdrop-filter: blur(12px);
     }
     .seg-btn {
       border: 0; background: transparent; color: var(--muted);
-      font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 7px;
-      cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+      font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      cursor: pointer; transition: all 0.16s ease;
     }
     .seg-btn:hover { color: var(--text); }
     .seg-btn.active {
-      background: var(--blue); color: #fff;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
-    }
-    .seg-btn.active-gold {
-      background: rgba(245, 185, 36, 0.2); color: var(--gold);
-      border: 1px solid rgba(245, 185, 36, 0.35);
+      background: var(--gold-soft); color: var(--gold);
     }
     .icon-btn {
       border: 1px solid var(--border); background: var(--panel); color: var(--text);
-      font-size: 12.5px; font-weight: 600; padding: 7px 11px; border-radius: 10px;
-      cursor: pointer; backdrop-filter: blur(12px); transition: all 0.15s ease;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      width: 34px; height: 34px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 15px;
+      cursor: pointer; backdrop-filter: blur(12px); transition: border-color 0.15s;
     }
-    .icon-btn:hover { border-color: rgba(255,255,255,0.35); background: rgba(30, 41, 72, 0.9); }
+    .icon-btn:hover { border-color: rgba(255, 255, 255, 0.35); }
 
-    /* Main 3D Stage */
+    /* 3D Tabletop Stage */
     .stage {
       position: relative; flex: 1; min-height: 0; width: 100%;
     }
@@ -90,132 +79,98 @@
     }
     #glCanvas:active { cursor: grabbing; }
 
-    /* Live RPM & Outcome HUD */
+    /* Center-Top Status & Outcome Card */
     .hud-top {
-      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      pointer-events: none; z-index: 6; width: min(92vw, 440px);
+      position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      pointer-events: none; z-index: 6; width: min(92vw, 390px);
     }
-    .rpm-pill {
+    .status-pill {
       padding: 5px 13px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border);
+      background: rgba(13, 20, 40, 0.72); border: 1px solid var(--border);
       backdrop-filter: blur(10px); font-size: 12px; font-variant-numeric: tabular-nums;
-      color: var(--muted); display: flex; align-items: center; gap: 8px;
-      transition: opacity 0.2s;
+      color: var(--muted); display: flex; align-items: center; gap: 7px;
     }
-    .rpm-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
-    }
-    .rpm-dot.live { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+    .dot.live { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
 
-    .outcome-banner {
-      opacity: 0; transform: translateY(-8px) scale(0.96);
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      background: rgba(17, 25, 46, 0.92); border: 1.5px solid var(--border-strong);
-      border-radius: 16px; padding: 12px 20px; backdrop-filter: blur(14px);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(245, 185, 36, 0.14);
-      display: flex; align-items: center; gap: 14px; text-align: left;
+    .outcome-card {
+      opacity: 0; transform: translateY(-6px) scale(0.96);
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(16, 24, 45, 0.92); border: 1.5px solid var(--border-gold);
+      border-radius: 16px; padding: 11px 18px; backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 22px rgba(245, 185, 36, 0.12);
+      display: flex; align-items: center; gap: 14px;
     }
-    .outcome-banner.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .outcome-card.visible { opacity: 1; transform: translateY(0) scale(1); }
     .outcome-glyph {
-      font-size: 38px; font-weight: 800; line-height: 1; color: var(--gold);
+      font-size: 36px; font-weight: 800; line-height: 1; color: var(--gold);
       font-family: "Times New Roman", Georgia, serif;
-      width: 48px; height: 48px; border-radius: 12px;
-      background: rgba(245, 185, 36, 0.13); border: 1px solid rgba(245, 185, 36, 0.3);
+      width: 46px; height: 46px; border-radius: 11px;
+      background: rgba(245, 185, 36, 0.13); border: 1px solid rgba(245, 185, 36, 0.28);
       display: grid; place-items: center; flex-shrink: 0;
     }
-    .outcome-title { font-size: 16px; font-weight: 700; color: #fff; }
+    .outcome-title { font-size: 15.5px; font-weight: 700; color: #fff; }
     .outcome-rule { font-size: 13px; color: var(--gold); font-weight: 600; margin-top: 1px; }
     .outcome-meaning { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-    /* Right / Floating Letter Legend + Gelt Game Card */
-    .game-card {
-      position: absolute; left: 16px; bottom: 14px; z-index: 6;
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 14px; padding: 11px 13px; backdrop-filter: blur(14px);
-      width: 248px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
-    }
-    .pot-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border);
-      font-size: 12.5px;
-    }
-    .coin-val { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .mini-reset {
-      border: 0; background: rgba(255,255,255,0.07); color: var(--muted);
-      font-size: 11px; padding: 3px 7px; border-radius: 6px; cursor: pointer;
-    }
-    .mini-reset:hover { color: #fff; background: rgba(255,255,255,0.14); }
-    .legend-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
-    }
-    .legend-item {
-      display: flex; align-items: center; gap: 7px;
-      padding: 5px 7px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid transparent;
-      transition: all 0.2s;
-    }
-    .legend-item.hit {
-      background: var(--gold-soft); border-color: var(--border-strong);
-    }
-    .legend-he {
-      font-family: "Times New Roman", Georgia, serif;
-      font-size: 18px; font-weight: 800; color: var(--gold); width: 18px; text-align: center;
-    }
-    .legend-meta { line-height: 1.15; }
-    .legend-name { font-size: 11.5px; font-weight: 700; color: var(--text); }
-    .legend-act { font-size: 10.5px; color: var(--muted); }
-    .history-strip {
-      margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border);
-      display: flex; align-items: center; gap: 5px; min-height: 24px; overflow: hidden;
-    }
-    .history-label { font-size: 10.5px; color: var(--muted); margin-right: 2px; }
-    .hist-chip {
-      font-family: "Times New Roman", serif; font-weight: 700; font-size: 13px;
-      width: 21px; height: 21px; border-radius: 6px; display: grid; place-items: center;
-      background: rgba(59, 130, 246, 0.2); color: var(--gold); border: 1px solid rgba(59,130,246,0.35);
-    }
-
-    /* Bottom Dock */
+    /* Bottom Dock: Rules Strip + Gelt Counter + Spin Button */
     .bottom-dock {
       position: relative; z-index: 10;
-      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
-      padding: 10px 16px max(14px, env(safe-area-inset-bottom));
-      background: linear-gradient(0deg, rgba(7, 11, 22, 0.94) 0%, rgba(7, 11, 22, 0.0) 100%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 6px 16px max(16px, env(safe-area-inset-bottom));
+      background: linear-gradient(0deg, rgba(7, 11, 22, 0.92) 0%, rgba(7, 11, 22, 0.0) 100%);
     }
-    .spin-cta {
+    .game-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 7px 12px; backdrop-filter: blur(14px);
+    }
+    .rules-row {
+      display: flex; align-items: center; gap: 4px;
+    }
+    .rule-pill {
+      display: flex; align-items: center; gap: 5px;
+      padding: 4px 8px; border-radius: 9px;
+      border: 1px solid transparent; transition: all 0.2s;
+    }
+    .rule-pill.hit {
+      background: var(--gold-soft); border-color: var(--border-gold);
+    }
+    .rule-he {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 17px; font-weight: 800; color: var(--gold);
+    }
+    .rule-txt { font-size: 11.5px; color: var(--muted); }
+    .rule-pill.hit .rule-txt { color: var(--text); font-weight: 600; }
+
+    .divider { width: 1px; height: 18px; background: var(--border); }
+
+    .gelt-row {
+      display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted);
+    }
+    .coin-num { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .reset-btn {
+      border: 0; background: rgba(255, 255, 255, 0.07); color: var(--muted);
+      font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 7px; cursor: pointer;
+    }
+    .reset-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+
+    .spin-btn {
       border: 0; cursor: pointer;
       background: linear-gradient(135deg, #f5b924 0%, #eab308 55%, #d97706 100%);
-      color: #0f172a; font-weight: 800; font-size: 15px; letter-spacing: 0.01em;
-      padding: 12px 28px; border-radius: 999px;
-      box-shadow: 0 6px 24px rgba(245, 185, 36, 0.42), inset 0 1px 0 rgba(255,255,255,0.45);
+      color: #0f172a; font-weight: 800; font-size: 15.5px; letter-spacing: 0.01em;
+      padding: 12px 36px; border-radius: 999px;
+      box-shadow: 0 6px 24px rgba(245, 185, 36, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transition: transform 0.12s ease, box-shadow 0.15s ease;
-      display: inline-flex; align-items: center; gap: 8px;
     }
-    .spin-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(245, 185, 36, 0.55); }
-    .spin-cta:active { transform: scale(0.96); }
+    .spin-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(245, 185, 36, 0.52); }
+    .spin-btn:active { transform: scale(0.96); }
 
-    .slider-card {
-      display: flex; align-items: center; gap: 10px;
-      background: var(--panel); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; backdrop-filter: blur(12px);
-      font-size: 12.5px; color: var(--muted);
-    }
-    .slider-card input[type="range"] {
-      width: 115px; accent-color: var(--gold); cursor: pointer;
-    }
-    .mono-val {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--text); font-size: 12px; width: 48px; text-align: right;
-    }
-
-    @media (max-width: 720px) {
-      .game-card {
-        left: 12px; right: 12px; bottom: 8px; width: auto;
-        padding: 9px 11px;
-      }
-      .brand-sub, .dl-link { display: none; }
-      .topbar { padding-left: 12px; padding-right: 12px; }
+    @media (max-width: 600px) {
+      .divider { display: none; }
+      .game-bar { gap: 6px; padding: 7px 9px; }
+      .rule-pill { padding: 3px 6px; }
     }
   </style>
 </head>
@@ -223,27 +178,16 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">ג</div>
-        <div>
-          <div class="brand-title">Dreidel Spinner</div>
-          <div class="brand-sub">build123d v2 CAD · Swipe dreidel or tap Spin</div>
-        </div>
+        <div class="brand-mark">ג</div>
+        <div class="brand-title">Dreidel</div>
       </div>
 
-      <div class="controls-row">
-        <div class="seg-group" role="tablist">
-          <button data-mode="assembled" class="seg-btn mode-btn active">Spin Table</button>
-          <button data-mode="cutaway" class="seg-btn mode-btn">Thread Cutaway</button>
-          <button data-mode="plate" class="seg-btn mode-btn">Print Plate</button>
+      <div class="top-actions">
+        <div class="seg-group" aria-label="Hebrew letter set">
+          <button data-region="diaspora" class="seg-btn region-btn active" title="Nun · Gimel · Hei · Shin">נ ג ה ש</button>
+          <button data-region="israel" class="seg-btn region-btn" title="Nun · Gimel · Hei · Pei">נ ג ה פ</button>
         </div>
-
-        <div class="seg-group">
-          <button data-region="diaspora" class="seg-btn region-btn active-gold" title="Diaspora: Nun Gimel Hei Shin">נ ג ה ש</button>
-          <button data-region="israel" class="seg-btn region-btn" title="Israel: Nun Gimel Hei Pei">נ ג ה פ</button>
-        </div>
-
-        <button id="soundBtn" class="icon-btn" title="Toggle tabletop sound">🔊 Sound</button>
-        <a id="stlDownloadLink" href="dreidel_v2_print_plate.3mf" download="dreidel_v2_print_plate.3mf" class="icon-btn dl-link" title="Download ready-to-slice build123d v2 3MF">⬇ v2 3MF</a>
+        <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">🔊</button>
       </div>
     </header>
 
@@ -251,82 +195,56 @@
       <canvas id="glCanvas"></canvas>
 
       <div class="hud-top">
-        <div class="rpm-pill">
-          <span id="rpmDot" class="rpm-dot"></span>
-          <span id="hudStatus">Flick the dreidel or press Space to spin</span>
+        <div class="status-pill">
+          <span id="rpmDot" class="dot"></span>
+          <span id="hudStatus">Swipe the dreidel or tap Spin</span>
         </div>
 
-        <div id="outcomeBanner" class="outcome-banner">
+        <div id="outcomeCard" class="outcome-card">
           <div id="outGlyph" class="outcome-glyph">ג</div>
           <div>
             <div id="outTitle" class="outcome-title">Gimel</div>
             <div id="outRule" class="outcome-rule">Take the whole pot!</div>
-            <div id="outMeaning" class="outcome-meaning">Gadol — "A great miracle happened there"</div>
+            <div id="outMeaning" class="outcome-meaning">Gadol — "Great"</div>
           </div>
         </div>
       </div>
-
-      <aside id="gameCard" class="game-card">
-        <div class="pot-row">
-          <span>🪙 Pot: <span id="potCoins" class="coin-val">4</span></span>
-          <span>Wallet: <span id="walletCoins" class="coin-val">10</span></span>
-          <button id="resetGameBtn" class="mini-reset" title="Reset Gelt coins">Reset</button>
-        </div>
-        <div class="legend-grid">
-          <div data-ch="נ" class="legend-item">
-            <span class="legend-he">נ</span>
-            <div class="legend-meta"><div class="legend-name">Nun</div><div class="legend-act">Nothing</div></div>
-          </div>
-          <div data-ch="ג" class="legend-item">
-            <span class="legend-he">ג</span>
-            <div class="legend-meta"><div class="legend-name">Gimel</div><div class="legend-act">Take all!</div></div>
-          </div>
-          <div data-ch="ה" class="legend-item">
-            <span class="legend-he">ה</span>
-            <div class="legend-meta"><div class="legend-name">Hei</div><div class="legend-act">Take half</div></div>
-          </div>
-          <div data-ch="ש" id="fourthLegend" class="legend-item">
-            <span id="fourthHe" class="legend-he">ש</span>
-            <div class="legend-meta"><div id="fourthName" class="legend-name">Shin</div><div class="legend-act">Put 1 in</div></div>
-          </div>
-        </div>
-        <div class="history-strip">
-          <span class="history-label">Spins:</span>
-          <div id="historyList" style="display:flex;gap:4px;"></div>
-        </div>
-      </aside>
     </main>
 
     <footer class="bottom-dock">
-      <button id="spinBtn" class="spin-cta">
-        <span>🌀 Spin Dreidel</span>
-      </button>
+      <div class="game-bar">
+        <div class="rules-row">
+          <div data-ch="נ" class="rule-pill"><span class="rule-he">נ</span><span class="rule-txt">Nothing</span></div>
+          <div data-ch="ג" class="rule-pill"><span class="rule-he">ג</span><span class="rule-txt">Take all</span></div>
+          <div data-ch="ה" class="rule-pill"><span class="rule-he">ה</span><span class="rule-txt">Half</span></div>
+          <div data-ch="ש" id="fourthPill" class="rule-pill"><span id="fourthHe" class="rule-he">ש</span><span class="rule-txt">Put 1 in</span></div>
+        </div>
+        <div class="divider"></div>
+        <div class="gelt-row">
+          <span>Pot <span id="potCoins" class="coin-num">4</span></span>
+          <span>Gelt <span id="walletCoins" class="coin-num">10</span></span>
+          <button id="resetBtn" class="reset-btn">Reset</button>
+        </div>
+      </div>
 
-      <label id="unscrewCard" class="slider-card">
-        <span>Unscrew M12×3.5</span>
-        <input id="unscrewSlider" type="range" min="0" max="100" value="0" />
-        <span id="unscrewReadout" class="mono-val">0.0 mm</span>
-      </label>
+      <button id="spinBtn" class="spin-btn">Spin</button>
     </footer>
   </div>
 
   <script>
   (() => {
-    // Exact 0.10mm-quantized build123d Times New Roman Bold Hebrew glyph plaques
     const GLYPH_B64 = {"נ":["QECOnI5ecpxyXuzV8vAJ8An0CQIJBAkFCAYIBwcIBgkFCgQKAgsBC/wM+A32DvUP9BDzEfIT8RXxGPAa8B3xH/Ei8iTzJ/Qp9Sv4K/gq+Cn5KPon+yb8Jv4m/yYHJQwkDiMPIhAhESASHxMeExwUGhQYExMRCxAGDwQQ/xH5FOEU1QUABD8EAAEABQcFBhcFFhUWBRgFFxkFGBQVBRoFGRMUBRsFGhsBBRwBGwgTBQgFBxITCAkSCBESCR0BHAoRCQI9PgI+PwI/ABARCgsQCg8QCw4LDA4PCw0ODB4BHR8BHiABHyEBIDk6Ozk7PDk8PSIBISMBIiUmJyQnKCQoKSQBIyQlJyokKSskKiwkKzg5PS0kLC4kLQMuLwMvMAMwMQMxMgMyMwMzNAM0NQM1NgM2NwM3OAM9AgM4PQMkLgMBJA==","QD7s1fLwFNUU3xH5E+oPBBD/EQsQCBAGFBkTFxMUEh8THRMbDiMPIw8iECIRIREgByUKJAwk/yb4K/gq+Cn5KPon+yb8Jv4m9SvwHPEg8SPzJ/Qp9BDyE/EV8RjwGgEL+wz5DfYO9Q8FCgQKAgsIBwcIBgkJBAkFCAYJ/QkBCfQJ8AMAAj8BAD8AAwU/AzEpMiopMTAqMQQ8PgQ+PwQ/BQc8BAc9PAY9BwY5PQo5Bgo6OQo7Ogk7Cgk2Owg2CQg3Ngg4NwgzOB4oJx8nJh8eJx0oHh0jKCAfJiAmJRwjHRsjHCElJCEgJSIsKyItLCIkLSIhJBorKhovLhowLxoiKxoqMA0zCA00Mw01NBcaLhcNDBcuNRc1DRgMCxgLEBgXDA8YEBkYDw4RGQ4ZDxYRDhMSERURFhQTERQRFQ=="],"ג":["XV2OnI5ecpxyXvnx/fH+8f/yAPIB8wL0A/UE9gT4BfoF/Ab+BgAGAgYFBQcFCAQJAwoCCwELAAz/DP4M+Q31DvMP8hDxEfAS7xTuFu0Y7RvtHe0g7iLuJe8n8SryLPQs9Cv1KvUp9in2KPco+Cf5J/sn/CYEJgglCiQLJAwjDSIOIQ8gDx4QHBAaEBgPEw0MDAcMBAwCDQAN/g79EPoW8hjvGewa6RrmGuIZ3xjcFtgU1BLUB/H91ubW7PFaWwBcAFtYWgABAFwJBgcJBwgKBQYKBgkLBQpZWlgMBAUMBQsNBAwOBA0PBA4hXCAiXCEfIFwjXCIeH1wQBA8kXCMdEBEdBBAdHlwdXAQlAVwlXCQmASUcERIcHREnASYTHBIUGxwUHBMVGxQVGhtKS0wWGhUXGhYXGBkXGRooAScCWAACUVICUlMCU1QCVFUCVVYCVlcCV1hJSkwpAShISUxITE0qASlHSE0rASpGR01GTU4sASstASwvMDEvMTIuAS0uLzIuMjMuMzQuNDU2LjU3LjY4LjdFRk5ERU5ETk85Ljg6LjkDUQIDOjsDOzwDPD0DPT4DLjoDPj8DP0ADQEEDRE8DQUIDQkMDQ0QDT1ADUFEDAS4=","WFYE+AX6Bv0GAADyAvMD9QT2+fH88f7x//Ls8ebW/dYH8RLUFNQa5hriGd0X2RbXFvIY7xnsGukO/RH5DAQMAQ3/Df4NDA0JDAYQGhAWDxIPIBAeEBwKJAskDCMNIg4iDiEEJgclCSX8JvQs9Cv1KvUp9in2KPco+Cf5J/sn8iztHO0h7iXwKPAR7xTuFu0Z7Rv+DPgN9Q7zD/IQ8REECQMKAgsBCwAM/wwGAgYFBQcFCAwNDggMDhYQEQkIDgoJDhUQFhQQFQ8FBA8GBQ8LCg8ECw8KDg8QFAcGDxMPFAAHDwEADxIPE0NNTEtDTERDS0pESxoPEhkPGhgPGRcPGBwBDxwPFxsCARsBHCACGx8DAh8CIB4DHx5UAx1UHh1VVCNVHSNWVSJWIyJXViJOVyFOIiFPTiFQTzhCQTdCODk4QTZCNzpBQDo5QTY+Qjs6QDU+NjQ+NTw7QDxAPyZQISZRUCZSUT08Pz1GRT1HRj0/RzNESjM9RTNFRDNJSDNKSSVSJjBSJTAzSDBTUjBIUzElJDEwJTEkKSgxKTIxKCcyKCoyJy8qJy4qLywrKi0sKi0qLg=="],"ה":["foCOnI5ecpxyXt/p4O7h8uL04/bl+Ob66Pvq++387/zy/PP89fv1+fT58/jy9/H28fXw8/Dx8O7w5PDh79/u3e3b7Nrr2erY6djl1uLV4NXe1d3W3tfe2N/Z39rf29/c7gzqDOcN5g7kD+MQ4hHhE+AU3xbfGN8Z3xvfHt8h4CTiKOMq5CvmK+cq5ynnKOgo6SfqJ+wm7SYZJh0mHiYfJSAlISQiIyIiIiEjICMfIx4jHSMXIxQiEiIRIQ8gDh4MHAobCBoFGgMZARn+Gvoa+Bv1He4d5R3iHOAa3BjaFtgU1hLVD9UO1g7XD9gP2Q/fD+0P+hD/EgQUCBUKFwwoACcmJwAlJgAqKCkrKCosKCstKCwuKC0EACgEKC4FAARxISJxIiNxIyRxJCVxJQByHB1yHR5yHh9yHyByICFyIXF0cnN1cnR1HHIBAAUSExQSFBUSFRYSFhcSFxgSGBkSGRp2HHV2Gxw0CAkzCQozNAk1Bwg1CDQyCgsyMwo2BzU3Bgc3BzYxCwwxMgs4BQY4BjcwDA0wMQw5AQU5BTg6ATk7ATovDQ4vDg8vDxAvEBEvMA13G3Z3Ght3Eho8ATs9ATw+AT14ERJ4Enc/AT5AAT8CcQACaGkCaWoCamsCa2wCbG0CbW4Cbm8Cb3ACcHFBAUB5EXhHRUZERUdIREdDREhCAUFCQ0hJQkhKQkl6EXl6LxF7L3p8L3tgYWJgYmNfY2RfYGNeX2RdZGVdZWZdZmddXmRcZ2hcXWdbXGhaaAJaW2hZWgJLQkoDWQIDQksDS0wDTE0DTU4DTk8DT1ADUFEDUVIDUlMDU1QDVFUDVVYDVlcDV1gDWFkDAUJ9L3w=","fHjv/PL88/z1++T35fnn+un76/zt/N/p4O7h8uL04/bf3N3W3tfe2N/Z39rf297V6djl1uLV4NXu3e3b7Nrr2erY8OTw4e/f797w7vX59Pnz+PL38fbx9fDz8PHfG98g4CThKOMp5CviEeET3xXfGN8Z7gzqDOgN5Q7kD+MQFwwQ/xIEFAgP7Q/2D/sP3w7WDtcP2A/ZD9sP1RrcGNkW2BTWEtUd5h3kHOEb3xrdG/Uc8R3sGQAa/Rr5Hw4dCxsIGgUZAiMXIxQiEiIRIQ8gDiMdISQiIyIiIyEjHyMeGSYdJh4mHyUgJe0m5ivnKucp5yjoKOkn6ifsJhEQFhEWGhIaGRIRGhMSGRQTGRgVFBgPFRgUGRcPGB8PFx4PHx0PHhwPHRsPHCMPGyIPIyEKDyEPIiAKISQKICQLCiQMCywNDCwODSwEDiwMJCsFBCsGBSsELAcGKyoHKwgHKgkIKgkqKQAJKQAoJwApKAEAJwInJgIBJwMmJQMCJkdGS1BIR1BHS0lIUE9JUEpJT05KT01KTk1FSjwzPTszPDo0MzozO0xFTVVFTFRFVVNFVFJFU1FCRVFFUlhCUVdCWHgwL3cxMHcweHl4L3Yxd1ZDQlZCV3ovLnp5L3UyMXUxdnouLXQydXstN3t6LXs1NHs2NXs0Ons3Nns6OVtEQ1tDVnM5OHN7OVo/RFpEW1lAP1k/WmBAWUFAYF9BYF5BXz5zOD5BXl0+Xlw+XWY+XGU+ZmQ+ZWM+ZGI+Y2E+Ym5zPm4+YWduYW1uZ29ubW9tbGtvbGpva2pwb2lwamlxcGhxaWhycQ=="],"ש":["nJyOnI5ecpxyXhsNGQ4YEBcRFhQVFhUYFRsVHhYiGCYaKRsrHSsdKh4qHikfKCAnIiYjJSckKiMsIS4fLx4wHDEZMRcxFDESMBAwDi0KKQQj+SDyHeYa1dvV2erX9tj/2QXbC9gM1Q3TD9IR0RPQFc8YzxrPHs8i0CbRKdIr1SvVKtYp1ijXKNgn2SfaJtsm3SbiJeQk5iTnI+gi6iHrH+se7BzsGu0Y7RbsEewP6wzoC+UK4QrgBuAB4Pzh+OL05PDv8Pb8+gP9C/oM+A32D/UQ9BLzFfIX8hryHfIi8yb0KPUr+Cv4Kvgp+Sj6KPsn/Cf9Jv4mACYFJQckCSMKIwwhDSAOHw4eDxwPGhAYEBQPEA4ODgwKCwcKBAr//fz2+PAV8B4AIAIgAyEFIQYgByAIIAkfCh4KHQssACstACxgXV5gXl8yLi8yMy40LS40LjM1LTQ1AC0xMi82ADUwMS8BADYBNjcBNzg5AThYWVoqKwA6ATlhXWBhW1xhXF1XW2FXWFpXWltWV2E7ATo8ATtiVmE9ATw/QEE+AT0+P0E+QUI+QkM+Q0RFPkRGPkVHPkaQjY6Qjo9mVVZlZlZlVmJnVWZoVWdoVFVkZWJIPkdpVGhpU1RjZGJqUlNqU2lrUVJrUmoCKgACKSpsUWtsT1BsUFGLjI0oKQJtT2xtTU5tTk+Ki42KjZBuTW1uS0xuTE2JipAnKAJvS25vSkuRiZBwSm9wAT5wSElwSUpwPkhxcnNxc3RxdHVxdXZxdndxAXB4cXd5cXh6cXkGiIkGiQUEiZEEBYmXlZaXlJUHh4gHiAabkZKbBJGYk5SYlJeakpOam5KZmpOZk5gIhocIhwd7cXoJhYYJhggmJwIKhIUKhQkLg4QLhAoMgwsMgYIMgoMlJgINgQwNf4ANgIEkJQIOfX4Ofn8Ofw0jJAIPfQ4PfH0iIwIQe3wQfA8QcXsREhMRExQRFBURFRYRFhcYERcZERgaERkDEBEDGhsDGxwDHB0DHR4DHh8DHyADICEDISIDcRADERoDIgIDAXE=","nJoXIxknGikbKxUbFR0WIBsNGQ4YEBcSFhQVFhUYHQshBSEGIAcgCB8JHwoeCh4AIAIgAyEEFfD48AQK//389g4MCgsHChAXDxMPDw8dDxsPGQsiDSAOHwUlByQJIwojACb4K/gq+Cn5KPoo+yf8J/0m/ib1K/Ic8iHzJvQp/Qv6DPgN9g/1EPQS8xXyF/Ia7/D2/PoD5PDg/+D74fbi8+EK4QfgA+sM6AvlCu0X7RPsD+og6x7sHewa7RjiJeQk5iTnI+gi6SHdJtUr1SrWKdYo1yjYJ9kn2ibbJtIrzxzPIdAm0SnbC9gM1Q7TD9IR0RPQFc8XzxrX9tj92QTZ6tvVGtUf8BzkKQQl/SL3MA0tCTEVMRIwEDAOJyQqIiwhLh8vHTAbMRkxFyMlHSsdKh4qHikfKCAnIiZKfn9Oe35OfkpNe05MfHtMe01HSn9LfXxLfExRfUtQcn1QfVEbR39PclCAG39IGx5IRxtXU1JXVFMdSB5JSB1ncXBoZ3BmcWdpcG9paHBlbXFlcWZWVFdWT1RqaW9kbWVrb25ram9sbnpsa25jdHNjdXRjdnVjd3ZjeHdjeXhjenljbHpVT1YagIIaG4Bcck9cT1Vdc3JdY3NdclxdXFtaXVtZXVpYXl1YXVliXlhiX15hX2JhYF8cSR0cPkmBGoKFGoEkIB8kISAWGoUzPTw0MzwyPTM1PDs1NDwxPTIxOT2EFoWEFxYjISQjHCE2NTswOTE3Ozo3NjsYF4Q4OkY4NzovOEYvQD8vQUAvQkEvQ0IvREMvRUQvRkUiHCMHCQgKCQcnHCIrPhwrHCcrPz4rLz8mKyclKyYqKyWDEA+DERCDGRiDDxmDGIQpLCspKyooLSwoLi0oLCmHEhGHExKHFBOHEYOGFIeGFRSLFYaKFYuJDhWJFYqIDomZAQCYAgGYAZmamQCXAwKXApibAAabmgCWA5eTDoiVA5aUBQSUBgWUBA2UmwaSDpOMCwqMDAuMDQyMlA2MCgeRBw6RDpKNjAeQB5GPB5COjQeOB48="],"פ":["e3uOnI5ecpxyXun26Pvo/ugA6APpBeoI6wrsDeoO6BDnEeYT5RXlF+Qa5R3lIeYk6CfpKeor7CvtKe0o7ijuJ+8m8CbxJvIm8iXzJQQlCSUNJBAjEiIUIBYfFxwZGRsVHRAeCR8BHvQd6hrkGeEX3hXcE9sQ2Q7YC9cH1gTWANXh1efwC/AP8RHxEvIU8hTzFfQW9Rb3F/gX+hj9FwEXAxYFFQcUCBMJEgoRChALDgsNCwsL8QvwCfAI8AfwBvEF8QTyBPME9AT2BPkE+gT8A/0D/gL+Af8A//v++/76/vn9+f34/Pj7+Pr48fjv+O/37vft9+327PY+PwBAAD96BEAFQAR4eXp3eHoGQAV2d3p1dnp0dXoBAEABQAZzekBzdHpdXl9gXV9cYGFcXWAOCQpbYWJbXGENDgoNCgsPCAkPCQ4QBwgQCA8MDQtaYmNaW2IRBgcRAQYRBxBBa2xBbG1BbW5Bbm9Bb3BBcHFBcXISARFZWmNkWWNlWWQTARIUARMVARRHREVHRUYWARVIREdIQ0RJQ0hJQkMCPgACMzQCNDUCNTYCNjcCNzgCODkCOToCOjsCOzwCPD0CPT4XARZKQklLQUJLQkpLa0EYARcyMwIZARhMa0tMamsfHR4cHR8gHB8bHCBYZWZYZmdYZ2hYaGlYaWpYWWUhGyAaARkaGyEiGiEjGiJNakxNWGpNV1gkGiNWV01OVk1OVVZPVU5PVFVTVE9QU09SU1BRUlAxMgIlGiQmGiUDJicDJygDKCkDKSoDKisDKywDLC0DLS4DLi8DLzADMDEDGiYDMQIDARpAQXNzQXI=","cnDo/ugC6QbrCewN6fbo+uz28fjv+O/37vft9+32+vj/+/77/vr++f35/fj8+Pv4/wD5BPoE/AP9A/4C/gH2BPEF8gTzBPQE8AfwBvAF8QvwCvAJCwsY/hcCFwQWBhUHFAgTCRIKEAoPCw0LFfQW9hf4F/oX/AvwD/ER8RLyE/IU8+fw4dUA1RfeFNwR2Q3YCdYF1h/+HvAc6BrjGOAbFB0OHgYTIRYeGBsaGAQlCiUOJBEjEiLzJewr7SntKO4o7ifvJvAm8SbyJvIl6ivkGuUf5iPnJ+kp6g7oEOcR5hPlFeUX5BlAQUINBQcNBgUMBg0LBgwKBgsABgoJAAofAQAlAgElAR8gAAkgHwAkAiUgCQgjAiQjAwIhIAgRExIiIQgRFBMoAyNubWwEAygQFRQQFBEeCA4eIggPFhUPDhYPFRAnBCg6REM6RUQ6RkU6R0Y6SEc6QkgmBCcYHg4XDg8XGA4ZGBc7OkM7TUw7Q00aGRcbFx0bGhccGx08O0xLPEw9PEs+PUtKNjVKPz5KNT9KPks3NkpfaWheaV9eamlgX2hdal5haGdhYGhcZWpcal1iZ2ZiYWdbZVxjYmZjZnFkawRkbGtkb25kcG9kbmxkcXBkY3FaBCZaZARJN0pJKypJODdJOThJKjlQK0lQLCtQLSxQLi1VWiZVJilPLlBPLy5PMC9WVSlOMTBOMjFOME9UMk5UMzJXVilTNDNTM1RYVylZWClSKTRSNFNRWSlRKVI6QEI="]};
 
     const RULES = {
-      "נ": { name: "Nun", word: "Nes — \"Miracle\"", rule: "Nisht · Nothing happens" },
-      "ג": { name: "Gimel", word: "Gadol — \"Great\"", rule: "Gantz · Take the whole pot!" },
-      "ה": { name: "Hei", word: "Hayah — \"Happened\"", rule: "Halb · Take half the pot" },
-      "ש": { name: "Shin", word: "Sham — \"There\"", rule: "Shtel ayn · Put 1 coin in" },
-      "פ": { name: "Pei", word: "Poh — \"Here\"", rule: "Shtel ayn · Put 1 coin in" }
+      "נ": { name: "Nun", word: "Nes — \"Miracle\"", rule: "Nothing happens" },
+      "ג": { name: "Gimel", word: "Gadol — \"Great\"", rule: "Take the whole pot!" },
+      "ה": { name: "Hei", word: "Hayah — \"Happened\"", rule: "Take half the pot" },
+      "ש": { name: "Shin", word: "Sham — \"There\"", rule: "Put 1 coin in the pot" },
+      "פ": { name: "Pei", word: "Poh — \"Here\"", rule: "Put 1 coin in the pot" }
     };
 
-    // Synthesized Web Audio Tabletop Sound Engine (zero external audio files)
-    let audioCtx = null;
-    let soundOn = true;
-    let whirGain = null, whirFilter = null;
+    // Synthesized Web Audio Tabletop Sound
+    let audioCtx = null, soundOn = true, whirGain = null, whirFilter = null;
 
     function ensureAudio() {
       if (!soundOn) return null;
@@ -334,7 +252,6 @@
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         audioCtx = new AC();
-        // Continuous filtered noise for tabletop ball-tip spin hum
         const bufSize = audioCtx.sampleRate * 2;
         const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
         const data = noiseBuf.getChannelData(0);
@@ -368,8 +285,7 @@
       const ctx = ensureAudio();
       if (!ctx) return;
       const t = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = "triangle";
       osc.frequency.setValueAtTime(190 + 70 * intensity, t);
       osc.frequency.exponentialRampToValueAtTime(68, t + 0.075);
@@ -382,11 +298,9 @@
     function playGimelChime() {
       const ctx = ensureAudio();
       if (!ctx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((freq, idx) => {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
         const t = ctx.currentTime + idx * 0.065;
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
+        const osc = ctx.createOscillator(), g = ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq, t);
         g.gain.setValueAtTime(0.08, t);
@@ -398,11 +312,9 @@
 
     // Decode 2D Hebrew glyphs
     function decodeGlyph2D(b64) {
-      const bin = atob(b64);
-      const u8 = new Uint8Array(bin.length);
+      const bin = atob(b64), u8 = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-      const dv = new DataView(u8.buffer);
-      const nv = u8[0], nt = u8[1];
+      const dv = new DataView(u8.buffer), nv = u8[0], nt = u8[1];
       const pts = new Float32Array(nv * 2);
       let off = 2;
       for (let i = 0; i < nv * 2; i++, off++) pts[i] = dv.getInt8(off) * 0.1;
@@ -433,7 +345,7 @@
       DECODED_GLYPHS[ch] = { panel, floor, boundary };
     }
 
-    // v2 Anti-Tip CAD Mesh Builders
+    // Seamless Single-Piece 3D Dreidel Mesh Builder
     class MeshBuilder {
       constructor() { this.pos = []; this.nor = []; this.col = []; }
       tri(ax, ay, az, bx, by, bz, cx, cy, cz, c, nx, ny, nz) {
@@ -483,8 +395,7 @@
     }
 
     function circleRingMatched(r, z, count = 36) {
-      const pts = [];
-      const nArc = count / 4 - 1;
+      const pts = [], nArc = count / 4 - 1;
       for (let q = 0; q < 4; q++) {
         const a0 = q * Math.PI * 0.5;
         for (let k = 0; k <= nArc; k++) {
@@ -510,33 +421,17 @@
       }
     }
 
-    function threadProfileOffset(z, theta, zDatum, pitch, depth, crestFlat, zBot, zTop, endChamfer) {
-      const hig = Math.max(0, Math.min(1, (z - zBot) / endChamfer)) * Math.max(0, Math.min(1, (zTop - z) / endChamfer));
-      if (hig <= 0) return 0;
-      const zHelix = zDatum + (theta / (2 * Math.PI)) * pitch;
-      let u = (z - zHelix) % pitch;
-      if (u < 0) u += pitch;
-      if (u > pitch * 0.5) u -= pitch;
-      const au = Math.abs(u), hc = crestFlat * 0.5;
-      let h = 0;
-      if (au <= hc) h = depth;
-      else if (au <= hc + depth) h = depth - (au - hc);
-      return h * hig;
-    }
-
-    function buildDreidelBodyMesh(region) {
+    function buildDreidelMesh(region) {
       const mb = new MeshBuilder();
       const letters = region === "israel" ? ["נ", "ג", "ה", "פ"] : ["נ", "ג", "ה", "ש"];
-      const rTip = 1.80, tipH = 18.0, halfW = 14.0, rCorner = 2.60;
+      const rTip = 1.80, tipH = 18.0, halfW = 14.0, rCorner = 2.60, nArc = 8;
       const flatAng = Math.atan2(halfW - rTip * 0.75, tipH - rTip * 0.35);
       const rTan = rTip * Math.cos(flatAng), zTan = rTip * (1.0 - Math.sin(flatAng));
-      const nArc = 8;
 
-      // 1. Spherical spinning tip
-      const tipSteps = 7;
+      // 1. Smooth spherical spinning point
       let prevRing = circleRingMatched(0.001, 0.0, 36);
-      for (let s = 1; s <= tipSteps; s++) {
-        const phi = (s / tipSteps) * (Math.PI * 0.5 - flatAng);
+      for (let s = 1; s <= 7; s++) {
+        const phi = (s / 7) * (Math.PI * 0.5 - flatAng);
         const curRing = circleRingMatched(rTip * Math.sin(phi), rTip * (1.0 - Math.cos(phi)), 36);
         for (let i = 0; i < prevRing.length; i++) {
           const j = (i + 1) % prevRing.length;
@@ -546,7 +441,7 @@
         prevRing = curRing;
       }
 
-      // 2. Ruled loft to waist at z = 18.0
+      // 2. Lower tapered facets & conical corners
       const waistRing = roundedSquareRing(halfW, rCorner, tipH, nArc);
       const tanRing = roundedSquareRing(rTan, Math.max(0.05, rTan - 0.03), zTan, nArc);
       for (let q = 0; q < 4; q++) {
@@ -561,21 +456,19 @@
         mb.quad(tanRing[iEnd], tanRing[iNext], waistRing[iNext], waistRing[iEnd], BLUE);
       }
 
-      // 3. Rounded vertical corner pillars + upper flat strips (z = 37.4 .. 37.8) for v2 0.20mm chamfer
-      const zPlaqueTop = 37.4, zChamStart = 37.8;
-      const plaqueTopRing = roundedSquareRing(halfW, rCorner, zPlaqueTop, nArc);
+      // 3. Rounded vertical corner pillars + crisp top shoulder bevel
+      const zChamStart = 37.4, zTop = 38.0;
       const topSideRing = roundedSquareRing(halfW, rCorner, zChamStart, nArc);
       for (let q = 0; q < 4; q++) {
         const base = q * (nArc + 1);
         for (let k = 0; k < nArc; k++) {
           const i0 = base + k, i1 = base + k + 1;
           const n0 = [waistRing[i0][3], waistRing[i0][4], 0], n1 = [waistRing[i1][3], waistRing[i1][4], 0];
-          mb.quad(waistRing[i0], waistRing[i1], plaqueTopRing[i1], plaqueTopRing[i0], BLUE, n0, n1, n1, n0);
+          mb.quad(waistRing[i0], waistRing[i1], topSideRing[i1], topSideRing[i0], BLUE, n0, n1, n1, n0);
         }
       }
-      stitchRings(mb, plaqueTopRing, topSideRing, BLUE);
 
-      // 4. Recessed Hebrew letter panels
+      // 4. Four inlaid gold Hebrew letter faces
       const faces = [
         { ch: letters[0], n: [1, 0, 0], r: [0, 1, 0] },   // +X: Nun
         { ch: letters[1], n: [0, -1, 0], r: [1, 0, 0] },  // -Y: Gimel
@@ -607,48 +500,14 @@
         }
       }
 
-      // 5. v2 0.20mm shoulder chamfer + flat top + M12x3.5 female socket + 45-deg vault dome
-      const zTop = 38.0;
-      const topChamRing = roundedSquareRing(halfW - 0.20, rCorner - 0.20, zTop, nArc);
+      // Top shoulder surface meeting the turned handle
+      const topChamRing = roundedSquareRing(halfW - 0.60, rCorner - 0.60, zTop, nArc);
       stitchRings(mb, topSideRing, topChamRing, BLUE);
+      const collarBase36 = circleRingMatched(7.45, zTop, 36);
+      stitchRings(mb, topChamRing, collarBase36, BLUE);
 
-      const rFemCore = 5.40, rCsMouth = 7.10;
-      const csMouthRing = circleRingMatched(rCsMouth, zTop, 36);
-      stitchRings(mb, topChamRing, csMouthRing, BLUE);
-
-      const zCsBot = zTop - (rCsMouth - rFemCore); // 36.30
-      const csBotRing = circleRingMatched(rFemCore, zCsBot, 36);
-      stitchRings(mb, csMouthRing, csBotRing, BLUE);
-
-      const zBoreBot = zTop - 10.40; // 27.60
-      const zSteps = 48;
-      let prevBore = csBotRing;
-      for (let s = 1; s <= zSteps; s++) {
-        const zz = zCsBot - (s / zSteps) * (zCsBot - zBoreBot);
-        const curBore = [];
-        for (let q = 0; q < 4; q++) {
-          const a0 = q * Math.PI * 0.5;
-          for (let k = 0; k <= nArc; k++) {
-            const th = a0 + (k / nArc) * (Math.PI * 0.5);
-            const dr = threadProfileOffset(zz, th, zTop, 3.50, 0.85, 1.00, zBoreBot + 0.35, zTop - 0.55, 1.10);
-            const rr = rFemCore + dr;
-            curBore.push([rr * Math.cos(th), rr * Math.sin(th), zz, -Math.cos(th), -Math.sin(th)]);
-          }
-        }
-        stitchRings(mb, prevBore, curBore, BLUE);
-        prevBore = curBore;
-      }
-      const domeApex = circleRingMatched(0.001, zBoreBot - rFemCore, 36);
-      stitchRings(mb, prevBore, domeApex, BLUE, true, 1.0);
-
-      return { pos: new Float32Array(mb.pos), nor: new Float32Array(mb.nor), col: new Float32Array(mb.col), count: mb.pos.length / 3 };
-    }
-
-    function buildDreidelHandleMesh() {
-      const mb = new MeshBuilder();
+      // 5. Turned fluted gold spinning handle
       const nTh = 96;
-      const z0 = 38.0, rMaleCore = 5.15, zStudBot = z0 - 8.60; // 29.40
-
       const ringAt = (rFn, z) => {
         const pts = [];
         for (let i = 0; i < nTh; i++) {
@@ -659,28 +518,11 @@
         return pts;
       };
 
-      let prev = ringAt(0.001, zStudBot);
-      const studChamBot = ringAt(rMaleCore - 0.75, zStudBot);
-      stitchRings(mb, prev, studChamBot, HANDLE_GOLD);
-      prev = ringAt(rMaleCore, zStudBot + 0.75);
-      stitchRings(mb, studChamBot, prev, HANDLE_GOLD);
-
-      // v2 M12x3.5 blunt-crest male helical thread
-      const zNeckBot = z0 - 0.80;
-      const tSteps = 44;
-      for (let s = 1; s <= tSteps; s++) {
-        const zz = (zStudBot + 0.75) + (s / tSteps) * (zNeckBot - (zStudBot + 0.75));
-        const cur = ringAt((th) => rMaleCore + threadProfileOffset(zz, th, z0, 3.50, 0.85, 0.56, zStudBot + 0.45, zNeckBot - 0.10, 1.05), zz);
-        stitchRings(mb, prev, cur, HANDLE_GOLD);
-        prev = cur;
-      }
-
-      // v2 Anti-tip handle profile: 15mm collar -> 31-deg crown -> 10.4mm 12-flute stem -> 16.0mm top knob
       const fluteRadius = (th, z) => {
-        const rStem = 5.20, rFc = 0.90, depth = 0.40;
-        const pitchR = rStem + rFc - depth;
-        const zCrownTop = 43.20, stemH = 9.20;
-        const coneH = 0.85, cylH = stemH - 2 * coneH - 0.80;
+        const rStem = 4.90, rFc = 0.85, fDepth = 0.40;
+        const pitchR = rStem + rFc - fDepth;
+        const zCrownTop = 42.80, stemH = 11.40;
+        const coneH = 0.80, cylH = stemH - 2 * coneH - 0.80;
         const zCyl0 = zCrownTop + 0.5 * (stemH - cylH), zCyl1 = zCyl0 + cylH;
         let rc = 0;
         if (z >= zCyl0 && z <= zCyl1) rc = rFc;
@@ -694,32 +536,29 @@
         return disc <= 0 ? rStem : Math.min(rStem, px - Math.sqrt(disc));
       };
 
-      const profileStops = [
-        [rMaleCore + 0.80, z0, false, 0],
-        [7.50, z0, false, 0],
-        [7.50, z0 + 1.40, true, 0],
-        [5.20, z0 + 5.20, true, (7.50 - 5.20) / 3.80],
+      let prev = ringAt(7.50, zTop);
+      const lowerStops = [
+        [7.50, 39.50, true, 0],
+        [4.90, 42.80, true, (7.50 - 4.90) / 3.30]
       ];
-      for (const [r, zz, sm, sl] of profileStops) {
+      for (const [r, zz, sm, sl] of lowerStops) {
         const cur = ringAt(r, zz);
         stitchRings(mb, prev, cur, HANDLE_GOLD, sm, sl);
         prev = cur;
       }
 
-      const fSteps = 24;
-      for (let s = 1; s <= fSteps; s++) {
-        const zz = 43.20 + (s / fSteps) * 9.20;
+      for (let s = 1; s <= 24; s++) {
+        const zz = 42.80 + (s / 24) * 11.40;
         const cur = ringAt((th) => fluteRadius(th, zz), zz);
         stitchRings(mb, prev, cur, HANDLE_GOLD);
         prev = cur;
       }
 
-      // 16.0mm wide anti-tip finger knob (z = 52.40 -> 57.40)
       const topStops = [
-        [8.00, 55.20, true, -(8.00 - 5.20) / 2.80],
-        [8.00, 57.25, true, 0],
-        [7.85, 57.40, false, 0],
-        [0.001, 57.40, false, 0]
+        [6.80, 56.10, true, -(6.80 - 4.90) / 1.90],
+        [6.80, 58.00, true, 0],
+        [6.30, 58.50, false, 0],
+        [0.001, 58.50, false, 0]
       ];
       for (const [r, zz, sm, sl] of topStops) {
         const cur = ringAt(r, zz);
@@ -730,9 +569,9 @@
       return { pos: new Float32Array(mb.pos), nor: new Float32Array(mb.nor), col: new Float32Array(mb.col), count: mb.pos.length / 3 };
     }
 
-    // WebGL Init
+    // WebGL Setup
     const canvas = document.getElementById("glCanvas");
-    const gl = canvas.getContext("webgl", { antialias: true, alpha: true, stencil: true });
+    const gl = canvas.getContext("webgl", { antialias: true, alpha: true });
     if (!gl) return;
 
     const VS = `
@@ -760,30 +599,17 @@
       varying vec3 vWorldNor;
       varying vec3 vCol;
       uniform vec3 uCamPos;
-      uniform vec3 uClipNormal;
-      uniform float uCutaway;
-      uniform float uIsCap;
-      uniform vec3 uCapCol;
       void main() {
-        if (uIsCap < 0.5 && uCutaway > 0.5) {
-          if (dot(vWorldPos, uClipNormal) > 0.0) discard;
-        }
-        vec3 N = normalize(uIsCap > 0.5 ? uClipNormal : vWorldNor);
-        if (uIsCap < 0.5 && !gl_FrontFacing) N = -N;
+        vec3 N = normalize(vWorldNor);
         vec3 V = normalize(uCamPos - vWorldPos);
         vec3 L1 = normalize(vec3(0.42, -0.56, 0.71));
         vec3 L2 = normalize(vec3(-0.65, 0.45, 0.52));
         float d1 = max(dot(N, L1), 0.0);
         float d2 = max(dot(N, L2), 0.0);
         vec3 H = normalize(L1 + V);
-        float spec = pow(max(dot(N, H), 0.0), 38.0) * (uIsCap > 0.5 ? 0.08 : 0.28);
-        float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.12;
-        vec3 base = uIsCap > 0.5 ? uCapCol : vCol;
-        if (uIsCap > 0.5) {
-          float stripe = sin((vWorldPos.x + vWorldPos.y + vWorldPos.z) * 5.2);
-          base *= (stripe > 0.25 ? 1.07 : 0.92);
-        }
-        vec3 rgb = base * (0.32 + 0.60 * d1 + 0.22 * d2) + vec3(spec + rim * 0.5);
+        float spec = pow(max(dot(N, H), 0.0), 38.0) * 0.28;
+        float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.07;
+        vec3 rgb = vCol * (0.32 + 0.60 * d1 + 0.22 * d2) + vec3(spec + rim);
         gl_FragColor = vec4(rgb, 1.0);
       }
     `;
@@ -803,25 +629,17 @@
       varying vec2 vXY;
       uniform vec2 uShadowPos;
       uniform float uShadowRadius;
-      uniform float uIsPlate;
       void main() {
         float r = length(vXY);
         if (r > 95.0) discard;
         float ring = smoothstep(95.0, 40.0, r);
-        // Subtle radial tabletop disc + dynamic contact shadow under dreidel
         float sd = length(vXY - uShadowPos);
-        float shadow = exp(- (sd * sd) / (uShadowRadius * uShadowRadius)) * 0.52;
+        float shadow = exp(-(sd * sd) / (uShadowRadius * uShadowRadius)) * 0.55;
         vec3 arenaCol = vec3(0.11, 0.16, 0.30);
-        if (uIsPlate > 0.5) {
-          vec2 g = abs(fract(vXY / 10.0 - 0.5) - 0.5) / 0.03;
-          float gridLine = 1.0 - min(min(g.x, g.y), 1.0);
-          arenaCol = mix(arenaCol, vec3(0.32, 0.48, 0.78), gridLine * 0.35);
-        } else {
-          float border = smoothstep(1.2, 0.0, abs(r - 58.0)) + smoothstep(0.9, 0.0, abs(r - 24.0)) * 0.4;
-          arenaCol = mix(arenaCol, vec3(0.95, 0.73, 0.18), border * 0.24);
-        }
+        float border = smoothstep(1.2, 0.0, abs(r - 58.0)) + smoothstep(0.9, 0.0, abs(r - 24.0)) * 0.4;
+        arenaCol = mix(arenaCol, vec3(0.95, 0.73, 0.18), border * 0.22);
         vec3 col = arenaCol * (1.0 - shadow);
-        float alpha = ring * 0.62 + shadow * 0.55;
+        float alpha = ring * 0.60 + shadow * 0.55;
         gl_FragColor = vec4(col, min(0.88, alpha));
       }
     `;
@@ -838,12 +656,7 @@
     }
 
     let currentRegion = "diaspora";
-    const bodyBuffers = { diaspora: uploadMesh(buildDreidelBodyMesh("diaspora")), israel: null };
-    const handleBuffer = uploadMesh(buildDreidelHandleMesh());
-
-    const capPosBuf = gl.createBuffer(), capNorBuf = gl.createBuffer(), capColBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, capNorBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(18), gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ARRAY_BUFFER, capColBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(18), gl.STATIC_DRAW);
+    const dreidelBuffers = { diaspora: uploadMesh(buildDreidelMesh("diaspora")), israel: null };
 
     const floorQuadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, floorQuadBuf);
@@ -852,8 +665,7 @@
       -100,-100,-0.04,  100,100,-0.04,  -100,100,-0.04
     ]), gl.STATIC_DRAW);
 
-    // Matrix utilities
-    const mat4Identity = () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+    // Matrix helpers
     function mat4Mul(a, b) {
       const o = new Float32Array(16);
       for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
@@ -879,62 +691,42 @@
       ]);
     }
 
-    // Rigid-body tabletop spin physics state
-    let viewMode = "assembled";
-    let camAz = 0.72, camEl = 0.42, camDist = 132.0;
-    let unscrewMm = 0.0;
-
+    // Physics & Game State
+    let camAz = 0.72, camEl = 0.44, camDist = 132.0;
     const phys = {
-      active: false,
-      settled: false,
-      psi: 0.0,         // spin angle around body symmetry axis
-      omega: 0.0,       // angular velocity (rad/s)
-      tilt: 0.0,        // inclination from vertical [0 .. pi/2]
-      tiltVel: 0.0,
-      precessAz: 0.0,   // direction of tilt
-      driftPhase: 0.0,
-      driftR: 0.0,
-      posX: 0.0,
-      posY: 0.0,
-      bounced: false,
-      winnerIdx: 0
+      active: false, settled: false,
+      psi: 0.0, omega: 0.0, tilt: 0.0, tiltVel: 0.0, precessAz: 0.0,
+      driftPhase: 0.0, driftR: 0.0, posX: 0.0, posY: 0.0, bounced: false
     };
 
-    // Gelt game state
     let pot = 4, wallet = 10;
-    const history = [];
     const potEl = document.getElementById("potCoins");
     const walletEl = document.getElementById("walletCoins");
-    const historyList = document.getElementById("historyList");
     const hudStatus = document.getElementById("hudStatus");
     const rpmDot = document.getElementById("rpmDot");
-    const outcomeBanner = document.getElementById("outcomeBanner");
+    const outcomeCard = document.getElementById("outcomeCard");
 
-    function updateCoinsUI() {
-      potEl.textContent = pot;
-      walletEl.textContent = wallet;
-    }
+    function updateCoinsUI() { potEl.textContent = pot; walletEl.textContent = wallet; }
 
-    document.getElementById("resetGameBtn").addEventListener("click", () => {
-      pot = 4; wallet = 10; history.length = 0;
-      historyList.innerHTML = "";
-      outcomeBanner.classList.remove("visible");
-      document.querySelectorAll(".legend-item").forEach((el) => el.classList.remove("hit"));
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      pot = 4; wallet = 10;
+      outcomeCard.classList.remove("visible");
+      document.querySelectorAll(".rule-pill").forEach((el) => el.classList.remove("hit"));
+      phys.active = false; phys.settled = false; phys.tilt = 0; phys.posX = 0; phys.posY = 0;
+      updateWhirSound(0, false);
+      rpmDot.classList.remove("live");
+      hudStatus.textContent = "Swipe the dreidel or tap Spin";
       updateCoinsUI();
+      requestDraw();
     });
 
     function triggerSpin(initialOmega) {
       ensureAudio();
-      if (viewMode !== "assembled") setMode("assembled");
-      unscrewMm = 0;
-      document.getElementById("unscrewSlider").value = "0";
-      document.getElementById("unscrewReadout").textContent = "0.0 mm";
-
-      outcomeBanner.classList.remove("visible");
-      document.querySelectorAll(".legend-item").forEach((el) => el.classList.remove("hit"));
+      outcomeCard.classList.remove("visible");
+      document.querySelectorAll(".rule-pill").forEach((el) => el.classList.remove("hit"));
 
       const sign = initialOmega !== undefined ? (Math.sign(initialOmega) || 1) : (Math.random() < 0.5 ? 1 : -1);
-      const mag = initialOmega !== undefined ? Math.max(34, Math.min(72, Math.abs(initialOmega))) : (42 + Math.random() * 20);
+      const mag = initialOmega !== undefined ? Math.max(36, Math.min(74, Math.abs(initialOmega))) : (44 + Math.random() * 20);
       phys.omega = sign * mag;
       phys.psi = Math.random() * Math.PI * 2;
       phys.tilt = 0.03 + Math.random() * 0.03;
@@ -957,18 +749,17 @@
       const zTip = 1.8 * ct - 1.8;
       const zWaist = minYRot * st + 18.0 * ct;
       const zShoulder = minYRot * st + 38.0 * ct;
-      const zKnob = -8.0 * st + 57.4 * ct;
+      const zKnob = -6.8 * st + 58.5 * ct;
       return -Math.min(zTip, zWaist, zShoulder, zKnob);
     }
 
     function buildDreidelPose() {
       const zLift = computeExactZLift(phys.tilt, phys.psi);
-      // Pivot from tip contact point so body tips naturally outward onto the table
       const fallExtend = 22.0 * Math.max(0, Math.sin(phys.tilt) - 0.15);
       const wx = phys.posX + Math.sin(phys.precessAz) * fallExtend * 0.45;
       const wy = phys.posY - Math.cos(phys.precessAz) * fallExtend * 0.45;
       const rot = mat4Mul(mat4RotZ(phys.precessAz), mat4Mul(mat4RotX(phys.tilt), mat4RotZ(phys.psi)));
-      return { mat: mat4Mul(mat4Translate(wx, wy, zLift), rot), rotOnly: rot, wx, wy, zLift };
+      return { mat: mat4Mul(mat4Translate(wx, wy, zLift), rot), rotOnly: rot, wx, wy };
     }
 
     function finalizeSpinOutcome(rotMat) {
@@ -977,18 +768,15 @@
       let bestIdx = 0, bestZ = -9;
       for (let i = 0; i < 4; i++) {
         const [nx, ny, nz] = localNormals[i];
-        // World Z component of rotated outward face normal
         const wz = rotMat[2] * nx + rotMat[6] * ny + rotMat[10] * nz;
         if (wz > bestZ) { bestZ = wz; bestIdx = i; }
       }
-      phys.winnerIdx = bestIdx;
       const ch = letters[bestIdx];
       const info = RULES[ch];
 
-      // Apply traditional Dreidel Gelt rules
       if (ch === "ג") {
         wallet += pot; pot = 0;
-        if (pot === 0 && wallet > 0) { pot = 1; wallet -= 1; } // ante 1 back in
+        if (wallet > 0) { pot = 1; wallet -= 1; }
         playGimelChime();
       } else if (ch === "ה") {
         const take = Math.ceil(pot / 2);
@@ -999,39 +787,28 @@
       }
       updateCoinsUI();
 
-      // Update UI banner, legend highlight & history
       document.getElementById("outGlyph").textContent = ch;
       document.getElementById("outTitle").textContent = info.name;
       document.getElementById("outRule").textContent = info.rule;
       document.getElementById("outMeaning").textContent = info.word;
-      outcomeBanner.classList.add("visible");
+      outcomeCard.classList.add("visible");
 
-      document.querySelectorAll(".legend-item").forEach((el) => {
-        el.classList.toggle("hit", el.dataset.ch === ch);
-      });
-
-      history.unshift(ch);
-      if (history.length > 7) history.pop();
-      historyList.innerHTML = history.map((h) => `<span class="hist-chip">${h}</span>`).join("");
-
+      document.querySelectorAll(".rule-pill").forEach((el) => el.classList.toggle("hit", el.dataset.ch === ch));
       rpmDot.classList.remove("live");
-      hudStatus.textContent = `Landed on ${ch} (${info.name}) · Flick or tap Spin again`;
+      hudStatus.textContent = `${ch} · ${info.name} — Swipe or tap Spin again`;
     }
 
-    // Pointer Gesture: Direct Flick-on-Dreidel to Spin vs Background Drag to Orbit
-    let pDown = false, pMode = "orbit", startX = 0, startY = 0, lastX = 0, lastY = 0;
-    let velX = 0, lastMoveT = 0;
+    // Touch / Mouse Flick-on-Dreidel vs Orbit-on-Background
+    let pDown = false, pMode = "orbit", startX = 0, startY = 0, lastX = 0, lastY = 0, velX = 0, lastMoveT = 0;
+    let cachedProj = new Float32Array(16), cachedView = new Float32Array(16);
 
-    function projectToScreen(wx, wy, wz, proj, view, cw, ch) {
-      const mv = mat4Mul(proj, view);
+    function projectToScreen(wx, wy, wz, cw, ch) {
+      const mv = mat4Mul(cachedProj, cachedView);
       const x = mv[0]*wx + mv[4]*wy + mv[8]*wz + mv[12];
       const y = mv[1]*wx + mv[5]*wy + mv[9]*wz + mv[13];
       const w = mv[3]*wx + mv[7]*wy + mv[11]*wz + mv[15];
-      if (w <= 0.01) return [-999, -999];
-      return [(x / w * 0.5 + 0.5) * cw, (0.5 - y / w * 0.5) * ch];
+      return w <= 0.01 ? [-999, -999] : [(x / w * 0.5 + 0.5) * cw, (0.5 - y / w * 0.5) * ch];
     }
-
-    let cachedProj = mat4Identity(), cachedView = mat4Identity();
 
     canvas.addEventListener("pointerdown", (e) => {
       ensureAudio();
@@ -1041,14 +818,10 @@
       startX = lastX = e.clientX; startY = lastY = e.clientY;
       velX = 0; lastMoveT = performance.now();
 
-      if (viewMode === "assembled") {
-        const pose = buildDreidelPose();
-        const [cx, cy] = projectToScreen(pose.wx, pose.wy, phys.settled ? 14 : 26, cachedProj, cachedView, rect.width, rect.height);
-        const hitR = Math.min(rect.width, rect.height) * 0.20;
-        pMode = Math.hypot(sx - cx, sy - cy) < hitR ? "flick" : "orbit";
-      } else {
-        pMode = "orbit";
-      }
+      const pose = buildDreidelPose();
+      const [cx, cy] = projectToScreen(pose.wx, pose.wy, phys.settled ? 14 : 26, rect.width, rect.height);
+      const hitR = Math.min(rect.width, rect.height) * 0.22;
+      pMode = Math.hypot(sx - cx, sy - cy) < hitR ? "flick" : "orbit";
       canvas.setPointerCapture(e.pointerId);
     });
 
@@ -1062,219 +835,84 @@
 
       if (pMode === "orbit") {
         camAz -= dx * 0.010;
-        camEl = Math.max(0.06, Math.min(1.38, camEl + dy * 0.009));
+        camEl = Math.max(0.10, Math.min(1.38, camEl + dy * 0.009));
         requestDraw();
-      } else if (pMode === "flick" && !phys.active) {
-        // Live finger rotation preview before release!
+      } else if (!phys.active) {
         phys.psi += dx * 0.035;
         requestDraw();
       }
     });
 
-    function finishPointer(e) {
+    canvas.addEventListener("pointerup", (e) => {
       if (!pDown) return;
       pDown = false;
-      if (pMode === "flick" && viewMode === "assembled") {
+      if (pMode === "flick") {
         const totalDist = Math.hypot(e.clientX - startX, e.clientY - startY);
-        if (Math.abs(velX) > 180) {
-          triggerSpin(velX * 0.042);
-        } else if (totalDist < 10) {
-          triggerSpin();
-        }
+        if (Math.abs(velX) > 160) triggerSpin(velX * 0.044);
+        else if (totalDist < 12) triggerSpin();
       }
-    }
-    canvas.addEventListener("pointerup", finishPointer);
+    });
     canvas.addEventListener("pointercancel", () => { pDown = false; });
 
     canvas.addEventListener("wheel", (e) => {
       e.preventDefault();
-      camDist = Math.max(70, Math.min(220, camDist * (1 + e.deltaY * 0.0011)));
+      camDist = Math.max(75, Math.min(210, camDist * (1 + e.deltaY * 0.0011)));
       requestDraw();
     }, { passive: false });
 
     window.addEventListener("keydown", (e) => {
-      if (e.code === "Space" && document.activeElement.tagName !== "INPUT") {
-        e.preventDefault();
-        triggerSpin();
-      }
+      if (e.code === "Space") { e.preventDefault(); triggerSpin(); }
     });
-
-    // Mode, Region, Sound & Unscrew UI bindings
-    function setMode(m) {
-      viewMode = m;
-      phys.active = false;
-      updateWhirSound(0, false);
-      rpmDot.classList.remove("live");
-      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
-      const unscrewCard = document.getElementById("unscrewCard");
-      const gameCard = document.getElementById("gameCard");
-
-      if (m === "cutaway") {
-        phys.settled = false; phys.tilt = 0; phys.posX = 0; phys.posY = 0;
-        outcomeBanner.classList.remove("visible");
-        camAz = 0.26; camEl = 0.16; camDist = 104;
-        unscrewCard.style.opacity = "1"; unscrewCard.style.pointerEvents = "auto";
-        gameCard.style.display = "none";
-        hudStatus.textContent = "Live 3D M12×3.5 section · Drag Unscrew slider to inspect thread mesh";
-      } else if (m === "plate") {
-        phys.settled = false;
-        outcomeBanner.classList.remove("visible");
-        camAz = 0.56; camEl = 0.54; camDist = 124;
-        unscrewCard.style.opacity = "0.4"; unscrewCard.style.pointerEvents = "none";
-        gameCard.style.display = "none";
-        hudStatus.textContent = "v2 Anti-Tip Print Plate (z = 0) · 3.0 mm gap for unified 6 mm Cura Brim";
-      } else {
-        camAz = 0.72; camEl = 0.42; camDist = 132;
-        unscrewCard.style.opacity = "1"; unscrewCard.style.pointerEvents = "auto";
-        gameCard.style.display = "";
-        hudStatus.textContent = "Flick the dreidel or press Space to spin";
-      }
-      requestDraw();
-    }
-
-    document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
     document.querySelectorAll(".region-btn").forEach((b) => b.addEventListener("click", () => {
       currentRegion = b.dataset.region;
-      if (currentRegion === "israel" && !bodyBuffers.israel) {
-        bodyBuffers.israel = uploadMesh(buildDreidelBodyMesh("israel"));
+      if (currentRegion === "israel" && !dreidelBuffers.israel) {
+        dreidelBuffers.israel = uploadMesh(buildDreidelMesh("israel"));
       }
-      document.querySelectorAll(".region-btn").forEach((rb) => rb.classList.toggle("active-gold", rb.dataset.region === currentRegion));
-      const fl = document.getElementById("fourthLegend");
+      document.querySelectorAll(".region-btn").forEach((rb) => rb.classList.toggle("active", rb.dataset.region === currentRegion));
+      const fp = document.getElementById("fourthPill");
       const isIl = currentRegion === "israel";
-      fl.dataset.ch = isIl ? "פ" : "ש";
+      fp.dataset.ch = isIl ? "פ" : "ש";
       document.getElementById("fourthHe").textContent = isIl ? "פ" : "ש";
-      document.getElementById("fourthName").textContent = isIl ? "Pei" : "Shin";
       requestDraw();
     }));
 
     document.getElementById("soundBtn").addEventListener("click", (e) => {
       soundOn = !soundOn;
-      e.currentTarget.textContent = soundOn ? "🔊 Sound" : "🔇 Muted";
+      e.currentTarget.textContent = soundOn ? "🔊" : "🔇";
       if (!soundOn) updateWhirSound(0, false);
       else ensureAudio();
     });
 
     document.getElementById("spinBtn").addEventListener("click", () => triggerSpin());
 
-    const unscrewSlider = document.getElementById("unscrewSlider");
-    const unscrewReadout = document.getElementById("unscrewReadout");
-    unscrewSlider.addEventListener("input", () => {
-      unscrewMm = (parseFloat(unscrewSlider.value) / 100) * 12.5;
-      unscrewReadout.textContent = unscrewMm.toFixed(1) + " mm";
-      if (phys.active || phys.settled) {
-        phys.active = false; phys.settled = false; phys.tilt = 0; phys.posX = 0; phys.posY = 0;
-        outcomeBanner.classList.remove("visible");
-      }
-      requestDraw();
-    });
-
-    // WebGL Stencil-Capped Solid Draw
-    function bindAttribs(buf) {
-      const aPos = gl.getAttribLocation(prog, "aPos");
-      const aNor = gl.getAttribLocation(prog, "aNor");
-      const aCol = gl.getAttribLocation(prog, "aCol");
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf.pos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(aPos);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf.nor); gl.vertexAttribPointer(aNor, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(aNor);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf.col); gl.vertexAttribPointer(aCol, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(aCol);
-    }
-
-    function drawSolid(meshBuf, modelMat, clipNormal, capColor) {
-      const uModel = gl.getUniformLocation(prog, "uModel");
-      const uIsCap = gl.getUniformLocation(prog, "uIsCap");
-      const uCapCol = gl.getUniformLocation(prog, "uCapCol");
-      gl.uniformMatrix4fv(uModel, false, modelMat);
-      gl.uniform1f(uIsCap, 0.0);
-
-      if (viewMode !== "cutaway") {
-        gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
-        bindAttribs(meshBuf);
-        gl.drawArrays(gl.TRIANGLES, 0, meshBuf.count);
-        return;
-      }
-
-      gl.clear(gl.STENCIL_BUFFER_BIT);
-      gl.enable(gl.STENCIL_TEST);
-      gl.disable(gl.CULL_FACE);
-      gl.disable(gl.DEPTH_TEST);
-      gl.colorMask(false, false, false, false);
-      gl.depthMask(false);
-      gl.stencilFunc(gl.ALWAYS, 0, 0xff);
-      gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.INCR_WRAP);
-      gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.DECR_WRAP);
-      bindAttribs(meshBuf);
-      gl.drawArrays(gl.TRIANGLES, 0, meshBuf.count);
-
-      gl.colorMask(true, true, true, true);
-      gl.depthMask(true);
-      gl.enable(gl.DEPTH_TEST);
-      gl.disable(gl.STENCIL_TEST);
-      gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
-      gl.drawArrays(gl.TRIANGLES, 0, meshBuf.count);
-
-      gl.enable(gl.STENCIL_TEST);
-      gl.disable(gl.CULL_FACE);
-      gl.stencilFunc(gl.NOTEQUAL, 0, 0xff);
-      gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
-
-      const tx = -clipNormal[1], ty = clipNormal[0], S = 38.0;
-      const quad = new Float32Array([
-        -S*tx,-S*ty,-4,  S*tx,S*ty,-4,  S*tx,S*ty,76,
-        -S*tx,-S*ty,-4,  S*tx,S*ty,76, -S*tx,-S*ty,76
-      ]);
-      gl.bindBuffer(gl.ARRAY_BUFFER, capPosBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, quad, gl.DYNAMIC_DRAW);
-      gl.vertexAttribPointer(gl.getAttribLocation(prog, "aPos"), 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, capNorBuf);
-      gl.vertexAttribPointer(gl.getAttribLocation(prog, "aNor"), 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, capColBuf);
-      gl.vertexAttribPointer(gl.getAttribLocation(prog, "aCol"), 3, gl.FLOAT, false, 0, 0);
-
-      gl.uniformMatrix4fv(uModel, false, mat4Identity());
-      gl.uniform1f(uIsCap, 1.0);
-      gl.uniform3fv(uCapCol, capColor);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-      gl.disable(gl.STENCIL_TEST);
-    }
-
-    // Main Simulation + Render Loop
+    // Simulation + Render Loop
     let rafId = 0, lastTime = performance.now();
     function requestDraw() { if (!rafId) rafId = requestAnimationFrame(frame); }
 
     function stepPhysics(dt) {
-      const subSteps = 4;
-      const h = dt / subSteps;
+      const subSteps = 4, h = dt / subSteps;
       for (let s = 0; s < subSteps; s++) {
         const wAbs = Math.abs(phys.omega);
-
         if (phys.tilt < 0.94) {
-          // Upright & precessing spinning-top phase
           const drag = 0.52 * phys.omega + 3.4 * Math.sign(phys.omega);
           phys.omega -= drag * h;
           if (Math.abs(phys.omega) < 0.4) phys.omega = 0;
           phys.psi += phys.omega * h;
 
-          // Gyroscopic stability fades below omega ~ 18 rad/s
           const gyroStiff = (wAbs * wAbs) * 0.022;
           const gravTorque = 24.0 * Math.sin(Math.max(0.025, phys.tilt));
-          const netAcc = gravTorque - gyroStiff * Math.sin(phys.tilt) - 4.2 * phys.tiltVel;
-          phys.tiltVel += netAcc * h;
+          phys.tiltVel += (gravTorque - gyroStiff * Math.sin(phys.tilt) - 4.2 * phys.tiltVel) * h;
           phys.tilt = Math.max(0.02, phys.tilt + phys.tiltVel * h);
 
-          const precessRate = (Math.sign(phys.omega) || 1) * (14.0 / (1.0 + 0.12 * wAbs));
-          phys.precessAz += precessRate * h;
-
-          // Subtle rosette wander of spinning tip on tabletop
+          phys.precessAz += (Math.sign(phys.omega) || 1) * (14.0 / (1.0 + 0.12 * wAbs)) * h;
           phys.driftPhase += 2.6 * h;
-          const wanderScale = Math.min(1, wAbs / 30);
-          phys.posX = Math.cos(phys.driftPhase) * phys.driftR * wanderScale;
-          phys.posY = Math.sin(phys.driftPhase * 1.3) * phys.driftR * wanderScale;
+          const wander = Math.min(1, wAbs / 30);
+          phys.posX = Math.cos(phys.driftPhase) * phys.driftR * wander;
+          phys.posY = Math.sin(phys.driftPhase * 1.3) * phys.driftR * wander;
         } else {
-          // Waist has touched tabletop: tumble onto flat square face & roll off rounded corners!
-          const gravFall = 36.0 * Math.cos(phys.tilt - 0.35);
-          phys.tiltVel += (gravFall - 6.5 * phys.tiltVel) * h;
+          phys.tiltVel += (36.0 * Math.cos(phys.tilt - 0.35) - 6.5 * phys.tiltVel) * h;
           phys.tilt += phys.tiltVel * h;
-
           if (phys.tilt >= Math.PI * 0.5) {
             phys.tilt = Math.PI * 0.5;
             if (!phys.bounced && phys.tiltVel > 1.2) {
@@ -1287,32 +925,23 @@
               phys.tiltVel = -phys.tiltVel * 0.18;
             }
           }
-
-          // 4-fold square body gravity torque rolls psi smoothly into nearest k * (pi/2) flat face!
-          const rollTorque = -48.0 * Math.sin(4.0 * phys.psi);
-          phys.omega += (rollTorque - 9.5 * phys.omega) * h;
+          phys.omega += (-48.0 * Math.sin(4.0 * phys.psi) - 9.5 * phys.omega) * h;
           phys.psi += phys.omega * h;
         }
       }
 
       const rpm = Math.round((Math.abs(phys.omega) * 60) / (2 * Math.PI));
       updateWhirSound(Math.abs(phys.omega), phys.tilt < 1.15);
-      if (phys.tilt < 1.2) {
-        hudStatus.textContent = `Spinning · ${rpm} RPM`;
-      }
+      if (phys.tilt < 1.2) hudStatus.textContent = `Spinning · ${rpm} RPM`;
 
-      // Check settled condition: flat on table & roll oscillation damped out
-      const nearFlatPsi = Math.abs(Math.sin(2.0 * phys.psi) * Math.cos(2.0 * phys.psi));
-      if (phys.tilt >= Math.PI * 0.5 - 0.004 && Math.abs(phys.tiltVel) < 0.05 && Math.abs(phys.omega) < 0.12 && nearFlatPsi < 0.03) {
-        // Snap final 0.2 deg residual cleanly onto exact flat face
+      const nearFlat = Math.abs(Math.sin(2.0 * phys.psi) * Math.cos(2.0 * phys.psi));
+      if (phys.tilt >= Math.PI * 0.5 - 0.004 && Math.abs(phys.tiltVel) < 0.05 && Math.abs(phys.omega) < 0.12 && nearFlat < 0.03) {
         phys.psi = Math.round(phys.psi / (Math.PI * 0.5)) * (Math.PI * 0.5);
         phys.tilt = Math.PI * 0.5;
         phys.omega = 0; phys.tiltVel = 0;
-        phys.active = false;
-        phys.settled = true;
+        phys.active = false; phys.settled = true;
         updateWhirSound(0, false);
-        const finalPose = buildDreidelPose();
-        finalizeSpinOutcome(finalPose.rotOnly);
+        finalizeSpinOutcome(buildDreidelPose().rotOnly);
       }
     }
 
@@ -1320,11 +949,7 @@
       rafId = 0;
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
-
-      if (phys.active) {
-        stepPhysics(dt);
-        if (phys.active) requestDraw();
-      }
+      if (phys.active) { stepPhysics(dt); if (phys.active) requestDraw(); }
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
@@ -1333,31 +958,28 @@
 
       gl.viewport(0, 0, w, h);
       gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
 
       const pose = buildDreidelPose();
-      const targetZ = viewMode === "plate" ? 15.0 : (viewMode === "cutaway" ? 28.0 + unscrewMm * 0.2 : 22.0 * Math.cos(phys.tilt * 0.55) + 8.0);
-      const targetX = viewMode === "plate" ? 2.5 : 0.0;
+      const targetZ = 22.0 * Math.cos(phys.tilt * 0.55) + 7.5;
       const eye = [
-        targetX + camDist * Math.cos(camEl) * Math.sin(camAz),
+        camDist * Math.cos(camEl) * Math.sin(camAz),
         -camDist * Math.cos(camEl) * Math.cos(camAz),
         targetZ + camDist * Math.sin(camEl)
       ];
       const proj = mat4Persp(35 * Math.PI / 180, w / h, 2.0, 600.0);
-      const view = mat4LookAt(eye, [targetX, 0, targetZ], [0, 0, 1]);
+      const view = mat4LookAt(eye, [0, 0, targetZ], [0, 0, 1]);
       cachedProj = proj; cachedView = view;
 
-      // 1. Tabletop Arena & Soft Dynamic Contact Shadow
+      // Tabletop disc & soft dynamic shadow
       gl.useProgram(floorProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(floorProg, "uProj"), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(floorProg, "uView"), false, view);
-      const shX = viewMode === "plate" ? -4.0 : pose.wx + Math.sin(phys.precessAz) * Math.sin(phys.tilt) * 14.0;
-      const shY = viewMode === "plate" ? 0.0 : pose.wy - Math.cos(phys.precessAz) * Math.sin(phys.tilt) * 14.0;
-      const shR = viewMode === "plate" ? 28.0 : (9.0 + 13.0 * Math.sin(phys.tilt));
+      const shX = pose.wx + Math.sin(phys.precessAz) * Math.sin(phys.tilt) * 14.0;
+      const shY = pose.wy - Math.cos(phys.precessAz) * Math.sin(phys.tilt) * 14.0;
       gl.uniform2f(gl.getUniformLocation(floorProg, "uShadowPos"), shX, shY);
-      gl.uniform1f(gl.getUniformLocation(floorProg, "uShadowRadius"), shR);
-      gl.uniform1f(gl.getUniformLocation(floorProg, "uIsPlate"), viewMode === "plate" ? 1.0 : 0.0);
+      gl.uniform1f(gl.getUniformLocation(floorProg, "uShadowRadius"), 9.0 + 13.0 * Math.sin(phys.tilt));
 
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -1370,39 +992,24 @@
       gl.depthMask(true);
       gl.disable(gl.BLEND);
 
-      // 2. 3D Dreidel CAD Meshes
+      // 3D Dreidel
+      const buf = dreidelBuffers[currentRegion] || dreidelBuffers.diaspora;
       gl.useProgram(prog);
+      gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
       gl.uniformMatrix4fv(gl.getUniformLocation(prog, "uProj"), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(prog, "uView"), false, view);
+      gl.uniformMatrix4fv(gl.getUniformLocation(prog, "uModel"), false, pose.mat);
       gl.uniform3fv(gl.getUniformLocation(prog, "uCamPos"), eye);
-      gl.uniform1f(gl.getUniformLocation(prog, "uCutaway"), viewMode === "cutaway" ? 1.0 : 0.0);
 
-      let cnx = 0.0, cny = -1.0;
-      if (eye[0] * cnx + eye[1] * cny < 0) { cnx = -cnx; cny = -cny; }
-      const clipNormal = [cnx, cny, 0.0];
-      gl.uniform3fv(gl.getUniformLocation(prog, "uClipNormal"), clipNormal);
-
-      const activeBody = bodyBuffers[currentRegion] || bodyBuffers.diaspora;
-
-      if (viewMode === "plate") {
-        // v2 Print Plate: body at X = -10.0, handle at X = +15.0 (exact 3.0 mm gap for unified Cura Brim!)
-        const bodyPlateMat = mat4Mul(mat4Translate(-10.0, 0.0, 38.0), mat4RotX(Math.PI));
-        const handlePlateMat = mat4Mul(mat4Translate(15.0, 0.0, 57.4), mat4RotX(Math.PI));
-        drawSolid(activeBody, bodyPlateMat, clipNormal, [0.28, 0.56, 0.98]);
-        drawSolid(handleBuffer, handlePlateMat, clipNormal, [0.98, 0.78, 0.24]);
-      } else {
-        const baseMat = viewMode === "cutaway" ? mat4Identity() : pose.mat;
-        const unscrewRot = (unscrewMm / 3.50) * Math.PI * 2.0;
-        const handleLocal = mat4Mul(mat4Translate(0, 0, unscrewMm), mat4RotZ(unscrewRot));
-        const handleMat = mat4Mul(baseMat, handleLocal);
-
-        drawSolid(activeBody, baseMat, clipNormal, [0.28, 0.56, 0.98]);
-        drawSolid(handleBuffer, handleMat, clipNormal, [0.98, 0.78, 0.24]);
-      }
+      const aPos = gl.getAttribLocation(prog, "aPos");
+      const aNor = gl.getAttribLocation(prog, "aNor");
+      const aCol = gl.getAttribLocation(prog, "aCol");
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf.pos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(aPos);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf.nor); gl.vertexAttribPointer(aNor, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(aNor);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf.col); gl.vertexAttribPointer(aCol, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(aCol);
+      gl.drawArrays(gl.TRIANGLES, 0, buf.count);
     }
 
-    const dl = document.getElementById("stlDownloadLink");
-    if (dl) dl.href = window.location.pathname.replace(/\/?$/, "/") + "dreidel_v2_print_plate.3mf";
     window.addEventListener("resize", requestDraw);
     requestDraw();
   })();
