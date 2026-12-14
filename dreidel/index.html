@@ -147,20 +147,36 @@
     .divider { width: 1px; height: 18px; background: var(--border); }
 
     .gelt-row {
-      display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted);
+      display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--muted);
+      padding: 0 4px;
     }
     .coin-num { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .reset-btn {
-      border: 0; background: rgba(255, 255, 255, 0.07); color: var(--muted);
-      font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 7px; cursor: pointer;
+
+    .action-row {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
     }
-    .reset-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+    .reset-cta {
+      border: 1.5px solid rgba(148, 163, 184, 0.38);
+      background: rgba(26, 37, 68, 0.90);
+      color: var(--text);
+      font-weight: 700; font-size: 14.5px; letter-spacing: 0.01em;
+      padding: 11px 24px; border-radius: 999px; cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.30);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .reset-cta:hover {
+      transform: translateY(-1px);
+      border-color: rgba(245, 185, 36, 0.65);
+      background: rgba(36, 50, 88, 0.95);
+    }
+    .reset-cta:active { transform: scale(0.96); }
 
     .spin-btn {
       border: 0; cursor: pointer;
       background: linear-gradient(135deg, #f5b924 0%, #eab308 55%, #d97706 100%);
       color: #0f172a; font-weight: 800; font-size: 15.5px; letter-spacing: 0.01em;
-      padding: 12px 36px; border-radius: 999px;
+      padding: 12px 38px; border-radius: 999px;
       box-shadow: 0 6px 24px rgba(245, 185, 36, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transition: transform 0.12s ease, box-shadow 0.15s ease;
     }
@@ -223,11 +239,13 @@
         <div class="gelt-row">
           <span>Pot <span id="potCoins" class="coin-num">4</span></span>
           <span>Gelt <span id="walletCoins" class="coin-num">10</span></span>
-          <button id="resetBtn" class="reset-btn">Reset</button>
         </div>
       </div>
 
-      <button id="spinBtn" class="spin-btn">Spin</button>
+      <div class="action-row">
+        <button id="resetBtn" type="button" class="reset-cta">↺ Reset</button>
+        <button id="spinBtn" type="button" class="spin-btn">Spin</button>
+      </div>
     </footer>
   </div>
 
@@ -692,9 +710,11 @@
     }
 
     // Physics & Game State
-    let camAz = 0.72, camEl = 0.44, camDist = 132.0;
+    const DEFAULT_CAM = { az: 0.72, el: 0.44, dist: 132.0 };
+    let camAz = DEFAULT_CAM.az, camEl = DEFAULT_CAM.el, camDist = DEFAULT_CAM.dist;
     const phys = {
-      active: false, settled: false,
+      active: false, settled: false, resetting: false,
+      resetT: 0, resetStartTilt: 0, resetStartX: 0, resetStartY: 0, resetStartPsi: 0,
       psi: 0.0, omega: 0.0, tilt: 0.0, tiltVel: 0.0, precessAz: 0.0,
       driftPhase: 0.0, driftR: 0.0, posX: 0.0, posY: 0.0, bounced: false
     };
@@ -708,16 +728,47 @@
 
     function updateCoinsUI() { potEl.textContent = pot; walletEl.textContent = wallet; }
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      pot = 4; wallet = 10;
+    function resetDreidelUpright({ resetScore = false, resetCamera = false } = {}) {
       outcomeCard.classList.remove("visible");
       document.querySelectorAll(".rule-pill").forEach((el) => el.classList.remove("hit"));
-      phys.active = false; phys.settled = false; phys.tilt = 0; phys.posX = 0; phys.posY = 0;
       updateWhirSound(0, false);
       rpmDot.classList.remove("live");
+
+      if (resetScore) {
+        pot = 4; wallet = 10;
+        updateCoinsUI();
+      }
+      if (resetCamera) {
+        camAz = DEFAULT_CAM.az; camEl = DEFAULT_CAM.el; camDist = DEFAULT_CAM.dist;
+      }
+
+      phys.active = false;
+      phys.settled = false;
+      phys.omega = 0;
+      phys.tiltVel = 0;
+
+      if (phys.tilt > 0.02 || Math.hypot(phys.posX, phys.posY) > 0.5) {
+        phys.resetting = true;
+        phys.resetT = 0;
+        phys.resetStartTilt = phys.tilt;
+        phys.resetStartX = phys.posX;
+        phys.resetStartY = phys.posY;
+        // Shortest angular step back to clean 90-deg face alignment
+        const nearestQuarter = Math.round(phys.psi / (Math.PI * 0.5)) * (Math.PI * 0.5);
+        phys.resetStartPsi = phys.psi;
+        phys.targetResetPsi = nearestQuarter;
+        lastTime = performance.now();
+      } else {
+        phys.resetting = false;
+        phys.tilt = 0; phys.posX = 0; phys.posY = 0;
+      }
+
       hudStatus.textContent = "Swipe the dreidel or tap Spin";
-      updateCoinsUI();
       requestDraw();
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      resetDreidelUpright({ resetScore: true, resetCamera: true });
     });
 
     function triggerSpin(initialOmega) {
@@ -727,6 +778,8 @@
 
       const sign = initialOmega !== undefined ? (Math.sign(initialOmega) || 1) : (Math.random() < 0.5 ? 1 : -1);
       const mag = initialOmega !== undefined ? Math.max(36, Math.min(74, Math.abs(initialOmega))) : (44 + Math.random() * 20);
+      phys.resetting = false;
+      phys.posX = 0; phys.posY = 0;
       phys.omega = sign * mag;
       phys.psi = Math.random() * Math.PI * 2;
       phys.tilt = 0.03 + Math.random() * 0.03;
@@ -795,7 +848,7 @@
 
       document.querySelectorAll(".rule-pill").forEach((el) => el.classList.toggle("hit", el.dataset.ch === ch));
       rpmDot.classList.remove("live");
-      hudStatus.textContent = `${ch} · ${info.name} — Swipe or tap Spin again`;
+      hudStatus.textContent = `${ch} · ${info.name} — Click to stand up`;
     }
 
     // Touch / Mouse Flick-on-Dreidel vs Orbit-on-Background
@@ -819,8 +872,12 @@
       velX = 0; lastMoveT = performance.now();
 
       const pose = buildDreidelPose();
-      const [cx, cy] = projectToScreen(pose.wx, pose.wy, phys.settled ? 14 : 26, rect.width, rect.height);
-      const hitR = Math.min(rect.width, rect.height) * 0.22;
+      // Project true 3D center of the dreidel body (local z = 28) in any upright or fallen pose
+      const bx = pose.mat[8] * 28.0 + pose.mat[12];
+      const by = pose.mat[9] * 28.0 + pose.mat[13];
+      const bz = pose.mat[10] * 28.0 + pose.mat[14];
+      const [cx, cy] = projectToScreen(bx, by, bz, rect.width, rect.height);
+      const hitR = Math.min(rect.width, rect.height) * 0.23;
       pMode = Math.hypot(sx - cx, sy - cy) < hitR ? "flick" : "orbit";
       canvas.setPointerCapture(e.pointerId);
     });
@@ -837,7 +894,7 @@
         camAz -= dx * 0.010;
         camEl = Math.max(0.10, Math.min(1.38, camEl + dy * 0.009));
         requestDraw();
-      } else if (!phys.active) {
+      } else if (!phys.active && !phys.settled && !phys.resetting) {
         phys.psi += dx * 0.035;
         requestDraw();
       }
@@ -846,8 +903,15 @@
     canvas.addEventListener("pointerup", (e) => {
       if (!pDown) return;
       pDown = false;
+      const totalDist = Math.hypot(e.clientX - startX, e.clientY - startY);
+
+      // 1st click after/during a spin (anywhere on the stage without dragging) resets dreidel upright
+      if (totalDist < 12 && (phys.settled || phys.active)) {
+        resetDreidelUpright();
+        return;
+      }
+
       if (pMode === "flick") {
-        const totalDist = Math.hypot(e.clientX - startX, e.clientY - startY);
         if (Math.abs(velX) > 160) triggerSpin(velX * 0.044);
         else if (totalDist < 12) triggerSpin();
       }
@@ -861,7 +925,11 @@
     }, { passive: false });
 
     window.addEventListener("keydown", (e) => {
-      if (e.code === "Space") { e.preventDefault(); triggerSpin(); }
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (phys.settled || phys.active) resetDreidelUpright();
+        else triggerSpin();
+      }
     });
 
     document.querySelectorAll(".region-btn").forEach((b) => b.addEventListener("click", () => {
@@ -949,7 +1017,23 @@
       rafId = 0;
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
-      if (phys.active) { stepPhysics(dt); if (phys.active) requestDraw(); }
+      if (phys.active) {
+        stepPhysics(dt);
+        if (phys.active) requestDraw();
+      } else if (phys.resetting) {
+        phys.resetT = Math.min(1.0, phys.resetT + dt / 0.22);
+        const ease = 1.0 - Math.pow(1.0 - phys.resetT, 3);
+        phys.tilt = phys.resetStartTilt * (1.0 - ease);
+        phys.posX = phys.resetStartX * (1.0 - ease);
+        phys.posY = phys.resetStartY * (1.0 - ease);
+        phys.psi = phys.resetStartPsi + (phys.targetResetPsi - phys.resetStartPsi) * ease;
+        if (phys.resetT >= 1.0) {
+          phys.resetting = false;
+          phys.tilt = 0; phys.posX = 0; phys.posY = 0;
+        } else {
+          requestDraw();
+        }
+      }
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
